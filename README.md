@@ -17,7 +17,7 @@ This repository contains:
 - `output/`
 - `R/`
 - `reports/`
-- `README.md`: Project description and documentation.
+- `README.md`
 
 ## Data Sources
 
@@ -27,3 +27,5 @@ This project uses four datasets:
 2. Coastal Upwelling Transport Index (CUTI) monthly data.
 3. Newport Beach Pier harmful algal bloom monitoring data.
 4. Summarized California sea lion strandings and particulate domoic acid concentrations across monitoring stations.
+
+## References
