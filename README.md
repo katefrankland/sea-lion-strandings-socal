@@ -16,7 +16,7 @@ This repository contains:
 - `docs/`
 - `output/`
 - `R/`
-- 'reports/'
+- `reports/`
 - `README.md`: Project description and documentation.
 
 ## Data Sources
