@@ -1,0 +1,279 @@
+
+---
+title: "Domoic Acid and California Sea Lion Strandings in Southern California (2015–2019)"
+author: "Kate Frankland"
+format:
+  html:
+    toc: true
+    number-sections: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+
+
+
+
+## Analyzing the relationship between Southern California Harmful Algal Blooms and Sea Lion Strandings (2015–2019)
+
+
+## Introduction
+
+- For my project, I am interested in the relationship between particulate domoic acid concentrations in Southern California and the reported sea lion stradings between 2015 to 2019.
+
+- Domoic acid is a toxin produced by harmful algae. These algae can form harmful algal blooms, which can also be associated with red tides. Domoic acid makes its way through the marine food web, as species feed off the algae, contaminating organisms that are then consumed by larger marine animals. As the toxins accumulate in prey, predators consume them, resulting in illness. Domoic acid exposure can impact the nervous system, causing seizures and abnormal behavior for sea lions, causing them to strand on beaches. Most of the time, rescue and reahbilitation is neccessary to monitor the neurological symptons the sea lion is experiencing and help them in their recovery. 
+
+
+## Research Question
+
+Are Sea lion strandings associated with high domoic acid conentrations in California between 2015 to 2019? 
+
+# Data and Methods
+
+## Data Cleaning
+
+
+# Loading Libraries 
+```{r}
+# Loading Libraries 
+library(tidyverse)
+library(readxl)
+library(janitor)
+library(lubridate)
+```
+ 
+
+# Cleaning Data 
+
+```{r}
+# Load domoic acid/sea lion data 
+pmmc_data <- read_csv("data/PMMC_2015_19_DA_SeaLionrecords_2023_Finalized.csv")
+head(pmmc_data)
+names(pmmc_data)
+```
+
+```{r}
+# Cleaning pmmc data 
+pmmc_clean <- pmmc_data |> 
+  clean_names() |> 
+  mutate(
+    date = mdy(date),
+    age = str_to_lower(age),
+    sex = str_to_lower(sex),
+    disposition = str_to_lower(disposition),
+    location = str_to_lower(location)
+  )
+
+head(pmmc_clean)
+names(pmmc_clean)
+```
+
+```{r}
+# Load CUTI data
+cuti_data <- read_csv("data/CUTI_monthly.csv")
+head(cuti_data)
+names(cuti_data)
+```
+
+```{r}
+# Cleaning CUTI data 
+cuti_clean <- cuti_data |> 
+  clean_names() |> 
+  filter(year >= 2015, year <= 2019) |> 
+  mutate(
+    month = as.integer(month)
+  )
+
+head(cuti_clean)
+names(cuti_clean)
+```
+
+
+```{r}
+# Load Newport Beach HAB data
+hab_data <- read_csv("data/HABs-NewportBeachPier_6165_62f3_eab7.csv")
+head(hab_data)
+names(hab_data)
+```
+
+```{r}
+# Cleaning Newport HAB data 
+hab_clean <- hab_data |> 
+  clean_names() |> 
+  mutate(
+    time = ymd_hms(time),
+    temp = as.numeric(temp),
+    avg_chloro = as.numeric(avg_chloro),
+    nitrate = as.numeric(nitrate),
+    p_da = as.numeric(p_da),
+    pseudo_nitzschia_delicatissima_group =
+      as.numeric(pseudo_nitzschia_delicatissima_group),
+    pseudo_nitzschia_seriata_group =
+      as.numeric(pseudo_nitzschia_seriata_group)
+  ) |> 
+  mutate(
+    location_code = str_to_lower(location_code)
+  )
+
+head(hab_clean)
+names(hab_clean)
+
+```
+
+```{r}
+# Load stranding data
+strandings_data <- read_csv("data/Summarized CSL Strandings_Pier DA.csv")
+head(strandings_data)
+names(strandings_data)
+```
+
+
+```{r}
+# Cleaning the strandings data 
+strandings_clean <- strandings_data |> 
+  clean_names() |> 
+  rename(
+    stearns_wharf_pier = location_10,
+    santa_monica_pier = location_17,
+    newport_pier = location_24,
+    scripps_pier = location_31,
+    stearns_wharf_da = sw_p_da_ng_m_l,
+    santa_monica_da = smp_p_da_ng_m_l,
+    newport_da = np_p_da_ng_m_l,
+    scripps_da = sio_p_da_ng_m_l
+  ) |>
+  mutate(
+    dummy_date = mdy(dummy_date),
+    sw_date = mdy(sw_date),
+    smp_date = mdy(smp_date),
+    np_date = mdy(np_date),
+    sio_date = mdy(sio_date),
+    common_name = str_to_lower(common_name),
+  )
+
+head(strandings_clean)
+names(strandings_clean)
+```
+
+## Exploratory Data Analysis
+
+
+# Plotting Strandings 
+```{r}
+ggplot(strandings_clean, aes(x = dummy_date, y = strand_n)) +
+  geom_line() +
+  labs(title = "Weekly California Sea Lion Strandings (2015–2019)",
+    x = "Date",
+    y = "# of Strandings"
+  ) +
+  theme_minimal()
+```
+
+
+# Summary counts 
+```{r}
+# weeks with zero strandings
+sum(strandings_clean$strand_n == 0, na.rm = TRUE)
+
+# weeks with positive strandings
+sum(strandings_clean$strand_n > 0, na.rm = TRUE)
+
+# missing counts
+sum(is.na(strandings_clean$strand_n))
+```
+
+```{r}
+strandings_clean |> 
+  summarise(
+    across(
+      c(stearns_wharf_da,
+        santa_monica_da,
+        newport_da,
+        scripps_da),
+      ~ sum(is.na(.x))
+    )
+  )
+```
+
+```{r}
+strandings_clean |> 
+  summarise(
+    across(
+      c(stearns_wharf_da,
+        santa_monica_da,
+        newport_da,
+        scripps_da),
+      list(
+        mean = ~ mean(.x, na.rm = TRUE),
+        median = ~ median(.x, na.rm = TRUE),
+        max = ~ max(.x, na.rm = TRUE)
+      )
+    )
+  )
+```
+
+
+# Plot for Stearns Wharf 
+```{r}
+# plotting only stearns wharf 
+ggplot(
+  strandings_clean,
+  aes(x = dummy_date, y = stearns_wharf_da)
+) +
+  geom_line() +
+  labs( title = "Particulate Domoic Acid Concentrations at Stearns Wharf",
+    x = "Date",
+    y = "Domoic Acid (ng/mL)"
+  ) +
+  theme_minimal()
+```
+
+# Plotting all piers 
+```{r}
+# Reshape domoic acid data into long format
+strandings_long <- strandings_clean |> 
+  select(
+    dummy_date,
+    stearns_wharf_da,
+    santa_monica_da,
+    newport_da,
+    scripps_da
+  ) |> 
+  pivot_longer(
+    cols = -dummy_date,
+    names_to = "station",
+    values_to = "p_da"
+  ) |> 
+  mutate(
+    station = recode(
+      station,
+      stearns_wharf_da = "Stearns Wharf",
+      santa_monica_da = "Santa Monica Pier",
+      newport_da = "Newport Pier",
+      scripps_da = "Scripps Pier"
+    )
+  )
+
+# Plot domoic acid concentrations 
+ggplot(strandings_long, aes(x = dummy_date, y = p_da)) +
+  geom_line(na.rm = TRUE) +
+  facet_wrap(~station, ncol = 2) +
+  labs(title = "Particulate Domoic Acid Concentrations Across Monitoring Stations",
+    x = "Date",
+    y = "Domoic Acid (ng/mL)"
+  ) +
+  theme_minimal()
+```
+
+
+## Conceptual Framework
+
+## Statistical Model
+
+## Results
+
+## Discussion
+
+## Questions 
