@@ -43,7 +43,7 @@ library(lubridate)
 
 ```{r}
 # Load domoic acid/sea lion data 
-pmmc_data <- read_csv("sea-lion-strandings-socal/data/PMMC_2015_19_DA_SeaLionrecords_2023_Finalized.csv")
+pmmc_data <- read_csv("data/PMMC_2015_19_DA_SeaLionrecords_2023_Finalized.csv")
 head(pmmc_data)
 names(pmmc_data)
 ```
@@ -66,7 +66,7 @@ names(pmmc_clean)
 
 ```{r}
 # Load CUTI data
-cuti_data <- read_csv("sea-lion-strandings-socal/data/CUTI_monthly.csv")
+cuti_data <- read_csv("data/CUTI_monthly.csv")
 head(cuti_data)
 names(cuti_data)
 ```
@@ -87,7 +87,7 @@ names(cuti_clean)
 
 ```{r}
 # Load Newport Beach HAB data
-hab_data <- read_csv("sea-lion-strandings-socal/data/HABs-NewportBeachPier_6165_62f3_eab7.csv")
+hab_data <- read_csv("data/HABs-NewportBeachPier_6165_62f3_eab7.csv")
 head(hab_data)
 names(hab_data)
 ```
@@ -118,7 +118,7 @@ names(hab_clean)
 
 ```{r}
 # Load stranding data
-strandings_data <- read_csv("sea-lion-strandings-socal/data/Summarized CSL Strandings_Pier DA.csv")
+strandings_data <- read_csv("data/Summarized CSL Strandings_Pier DA.csv")
 head(strandings_data)
 names(strandings_data)
 ```
