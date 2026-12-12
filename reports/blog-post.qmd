@@ -1,275 +1,337 @@
-
 ---
 title: "Domoic Acid and California Sea Lion Strandings in Southern California (2015–2019)"
 author: "Kate Frankland"
+date: today
 format:
   html:
     toc: true
-    number-sections: true
+    code-fold: true
+    embed-resources: true
 execute:
-  echo: true
   warning: false
   message: false
 ---
 
-## Analyzing the relationship between Southern California Harmful Algal Blooms and Sea Lion Strandings (2015–2019)
+![California sea lion](https://www.marinemammalcenter.org/storage/app/uploads/public/ab9/9ae/ca9/thumb__635_500_0_0_crop.jpg)
+Image Source: The Marine Mammal Center.
 
 
 ## Introduction
 
-- For my project, I am interested in the relationship between particulate domoic acid concentrations in Southern California and the reported sea lion stradings between 2015 to 2019.
+Domoic acid is a toxin produced by certain harmful species of algae, particularly one called Pseudo-nitzschia. When these algae grow quickly and form harmful algal blooms (HABs), domoic acid can make its way through the marine food web. Small organisms feed on the toxic algae, and the toxin builds up in prey species such as fish and shellfish. These are then consumed by larger predators, including the California Sea lion, causing them to become exposed when they eat the prey. This trophic transfer process can result in the domoic acid poisoning of marine mammals. 
 
-- Domoic acid is a toxin produced by harmful algae. These algae can form harmful algal blooms, which can also be associated with red tides. Domoic acid makes its way through the marine food web, as species feed off the algae, contaminating organisms that are then consumed by larger marine animals. As the toxins accumulate in prey, predators consume them, resulting in illness. Domoic acid exposure can impact the nervous system, causing seizures and abnormal behavior for sea lions, causing them to strand on beaches. Most of the time, rescue and reahbilitation is neccessary to monitor the neurological symptons the sea lion is experiencing and help them in their recovery. 
+Domoic Acid is of concern for California sea lions because it affects the nervous system and can result in disorientation, seizures, abnormal behaviour, and there is the possibility of permanent neurological damage or death. These symptoms lead to stranding on beaches, where they may require intervention from marine mammal rescue organizations so they can be rehabilitated and monitored. (Channel Islands Marine and Wildlife Institute[CIMWI]).
 
+My interest in this topic developed while volunteering at the Santa Barbara Wildlife Care Network (SBWCN). This center mainly rehabilitates smaller injured and orphaned mammals and birds, as it does not have the capacity to hold marine wildlife other than seabirds. During May and June, I noticed a shift in phone calls coming into the wildlife helpline. Instead of receiving calls about orphaned baby wildlife, which was common throughout the spring, people were calling more about sea lions exhibiting abnormal behavior and having seizures on Santa Barbara beaches. This coincided with a harmful algal bloom that was occurring along the coast at the time. SBWCN works closely with the Channel Islands Marine & Wildlife Institute, which has the capacity to care for stranded sea lions and was able to rescue and rehabilitate sea lions at their center. 
+
+For this analysis, I used publicly available data from the Pacific Marine Mammal Center (PMMC), recording sea lion stranding and rehabilitation efforts, along with a dataset from a 2023 research paper by Smith et al, which examines the relationship between sea lion strandings and domoic acid concentrations at Southern California piers between 2015 and 2019.  I will be looking at the same 2015-2019 period to see if monthly changes in particulate domoic acid at Newport Pier are associated with changes in California sea lion strandings. 
+
+
+## Background
+
+Domoic acid is produced by Pseudo-nitzschia, a type of marine diatom that can grow quickly and form harmful algal blooms. Water temperature, nutrient availability, and sunlight can all strongly influence growth and lead to bloom development. Coastal upwelling plays a role too. It brings nutrient-rich water from the deep ocean up toward the surface, which provides nutrients for these diatoms to grow (CIMWI, n.d.).
+
+Marine mammal care centers play an important role in responding to domoic acid events. Organizations like PMMC and CIMWI receive calls from the public about stranded marine mammals and can rescue and rehabilitate them if needed. Symptoms usually show up within 24 hours of eating contaminated prey and can fade within 72 hours as the toxin leaves the body. Because of this, many sea lions are first monitored on the beach and may recover and return to the ocean on their own. If exposure is severe, they may be transported to a center for veterinary treatment. To help them recover, they are given anti-seizure medication, uncontaminated food, and plenty of fluids to flush the toxin out of their bodies. Once recovered, they can be released back into the wild, but severe poisoning can cause permanent neurological damage or death (CIMWI, n.d.). Sea lions also act as indicators of environmental health. They show how harmful algal blooms move through the food web and how that may affect other animals and the marine environment(Smith et al., 2023).
 
 ## Research Question
+Are monthly changes in particulate domoic acid at Newport Pier associated with changes in California Sea Lion strandings between 2015-2019?
 
-Are Sea lion strandings associated with high domoic acid conentrations in California between 2015 to 2019? 
+## About the data
+1. **Pacific Marine Mammal Center:** Publicly available stranding and rehabilitation records, including date, age, sex, location, and outcome.(PMMC) 
 
-# Data and Methods
+2. **Summarized CSL strandings and pier DA:** weekly stranding counts and domoic acid concentrations at Stearns Wharf, Santa Monica Pier, Newport Pier, and Scripps Pier. (Smith et al., 2023)
+
+
+## DAG Model
+A directed acyclic graph (DAG) is used here because the relationship between domoic acid and strandings may look simple, but several other factors could be involved. Season and water temperature can affect both domoic acid and strandings, so they could create an association even if domoic acid isn't the direct cause. The DAG helps me decide what to account for in the model and what to treat as a limitation.
+
+**Response variable:** total sea lion strandings per month.
+- **Predictor variable:** Mean particulate domoic acid concentration (ng/mL) at Newport Pier in the month.
+- **H0:** There is no association between monthly mean domoic acid and monthly sea lion strandings.
+- **HA:** There is an association between monthly mean domoic acid and monthly sea lion strandings.
+
+```{mermaid}
+
+flowchart LR
+
+Season(Season) -->|1| WarmWaterEvents(Warm Water Events)
+Season -->|2| UpwellingCUTI(Upwelling CUTI)
+Season -->|3| SeaLionStrandings(Sea Lion Strandings)
+
+WarmWaterEvents -->|4| HarmfulAlgalBlooms(Harmful Algal Blooms)
+UpwellingCUTI -->|5| HarmfulAlgalBlooms
+
+HarmfulAlgalBlooms -->|6| ParticulateDomoicAcidConcentrations(Particulate Domoic Acid Concentrations)
+
+ParticulateDomoicAcidConcentrations -->|7| SeaLionStrandings
+SeaLionPopulation(Sea Lion Population) -->|8| SeaLionStrandings
+ExternalStrandingReasons(External Stranding Reasons) -->|9| SeaLionStrandings
+
+RescueEfforts(Rescue Efforts) -->|10| SeaLionStrandings
+
+```
+
+- **Confounders:** season, and through it warm water events and upwelling, which influence domoic acid and strandings.
+- **Upstream causes of DA:** warm water events and upwelling lead to harmful algal blooms, which produce domoic acid.
+- **Other causes of strandings:** sea lion population, external stranding reasons, and rescue effort affect the number of strandings but not DA, so they are not confounders. They are noted as limitations.
 
 ## Data Cleaning
-# Loading Libraries 
+# Loading Libraries
 ```{r}
-# Loading Libraries 
+# Loading Libraries
 library(tidyverse)
-library(readxl)
 library(janitor)
 library(lubridate)
+library(here)
 ```
- 
-
-# Cleaning Data 
-
 ```{r}
-# Load domoic acid/sea lion data 
-pmmc_data <- read_csv("data/PMMC_2015_19_DA_SeaLionrecords_2023_Finalized.csv")
-head(pmmc_data)
-names(pmmc_data)
+
+pmmc_data <- read_csv(here("sea-lion-strandings-socal", "data", "PMMC_Finalized.csv"))
+
+strandings_data <- read_csv(here( "sea-lion-strandings-socal", "data", "Summarized CSL Strandings_Pier DA.csv"))
+
 ```
 
+# Cleaning Data
+
+** Pacific Marine Mammal Center Data Cleaning** 
 ```{r}
-# Cleaning pmmc data 
-pmmc_clean <- pmmc_data |> 
-  clean_names() |> 
-  mutate(
-    date = mdy(date),
-    age = str_to_lower(age),
-    sex = str_to_lower(sex),
-    disposition = str_to_lower(disposition),
-    location = str_to_lower(location)
+#Cleaning pmmc data
+pmmc_clean <- pmmc_data |>
+clean_names() |> # lowercase column names 
+mutate(
+date = mdy(date), # Converting date
+age = str_to_lower(age), # Making entries lowercase
+sex = str_to_lower(sex), # Making entries lowercase
+disposition = str_to_lower(disposition), # Making entries lowercase
+location = str_to_lower(location) # Making entries lowercase
+)
+```
+
+**Sea Lion Strandings Data Cleaning**
+```{r}
+# Cleaning the strandings data
+strandings_clean <- strandings_data |>
+clean_names() |> # lowercase column names 
+rename(stearns_wharf_pier = location_10,
+santa_monica_pier = location_17,
+newport_pier = location_24,
+scripps_pier = location_31,
+stearns_wharf_da = sw_p_da_ng_m_l,
+santa_monica_da = smp_p_da_ng_m_l,
+newport_da = np_p_da_ng_m_l,
+scripps_da = sio_p_da_ng_m_l) |>
+mutate(dummy_date = mdy(dummy_date), # Convert to date format 
+sw_date = mdy(sw_date),
+smp_date = mdy(smp_date),
+np_date = mdy(np_date),
+sio_date = mdy(sio_date),
+common_name = str_to_lower(common_name)) # making species names lowercase 
+```
+
+**Summary counts**
+
+This code summarizes the weekly sea lion stranding data by counting weeks with zero strandings, weeks with one or more strandings, and weeks with missing observations. These counts help describe the completeness and distribution of the dataset, showing that most weeks had no recorded strandings (181 weeks) and that there were no missing weekly observations.
+```{r}
+strandings_clean |>
+summarise(
+zero_weeks = sum(strand_n == 0, na.rm = TRUE), # Number of weeks with zero strandings
+positive_weeks = sum(strand_n > 0, na.rm = TRUE), # Number of weeks with strandings
+missing_weeks = sum(is.na(strand_n)) # Number of weeks where there are no observations
+)
+```
+
+
+```{r}
+# Count missing measurements 
+strandings_clean |>
+  summarise(
+    stearns_missing = sum(is.na(stearns_wharf_da)),
+    santa_monica_missing = sum(is.na(santa_monica_da)),
+    newport_missing = sum(is.na(newport_da)),
+    scripps_missing = sum(is.na(scripps_da))
   )
-
-head(pmmc_clean)
-names(pmmc_clean)
 ```
 
-```{r}
-# Load CUTI data
-cuti_data <- read_csv("data/CUTI_monthly.csv")
-head(cuti_data)
-names(cuti_data)
-```
+**Mean, median and maximum values**
+
+This code calculates the mean, median, and maximum domoic acid concentrations at each of the four monitoring sites to compare toxin levels and identify where the highest concentrations are.
 
 ```{r}
-# Cleaning CUTI data 
-cuti_clean <- cuti_data |> 
-  clean_names() |> 
-  filter(year >= 2015, year <= 2019) |> 
-  mutate(
-    month = as.integer(month)
+# Finding the mean, median, and maximum domoic acid concentrations
+strandings_clean |>
+  summarise(
+    stearns_mean = mean(stearns_wharf_da, na.rm = TRUE),
+    stearns_median = median(stearns_wharf_da, na.rm = TRUE),
+    stearns_max = max(stearns_wharf_da, na.rm = TRUE),
+
+    santa_monica_mean = mean(santa_monica_da, na.rm = TRUE),
+    santa_monica_median = median(santa_monica_da, na.rm = TRUE),
+    santa_monica_max = max(santa_monica_da, na.rm = TRUE),
+
+    newport_mean = mean(newport_da, na.rm = TRUE),
+    newport_median = median(newport_da, na.rm = TRUE),
+    newport_max = max(newport_da, na.rm = TRUE),
+
+    scripps_mean = mean(scripps_da, na.rm = TRUE),
+    scripps_median = median(scripps_da, na.rm = TRUE),
+    scripps_max = max(scripps_da, na.rm = TRUE)
   )
-
-head(cuti_clean)
-names(cuti_clean)
 ```
 
+## Initial Visualizations 
 
-```{r}
-# Load Newport Beach HAB data
-hab_data <- read_csv("data/HABs-NewportBeachPier_6165_62f3_eab7.csv")
-head(hab_data)
-names(hab_data)
-```
-
-```{r}
-# Cleaning Newport HAB data 
-hab_clean <- hab_data |> 
-  clean_names() |> 
-  mutate(
-    time = ymd_hms(time),
-    temp = as.numeric(temp),
-    avg_chloro = as.numeric(avg_chloro),
-    nitrate = as.numeric(nitrate),
-    p_da = as.numeric(p_da),
-    pseudo_nitzschia_delicatissima_group =
-      as.numeric(pseudo_nitzschia_delicatissima_group),
-    pseudo_nitzschia_seriata_group =
-      as.numeric(pseudo_nitzschia_seriata_group)
-  ) |> 
-  mutate(
-    location_code = str_to_lower(location_code)
-  )
-
-head(hab_clean)
-names(hab_clean)
-
-```
-
-```{r}
-# Load stranding data
-strandings_data <- read_csv("data/Summarized CSL Strandings_Pier DA.csv")
-head(strandings_data)
-names(strandings_data)
-```
-
-
-```{r}
-# Cleaning the strandings data 
-strandings_clean <- strandings_data |> 
-  clean_names() |> 
-  rename(
-    stearns_wharf_pier = location_10,
-    santa_monica_pier = location_17,
-    newport_pier = location_24,
-    scripps_pier = location_31,
-    stearns_wharf_da = sw_p_da_ng_m_l,
-    santa_monica_da = smp_p_da_ng_m_l,
-    newport_da = np_p_da_ng_m_l,
-    scripps_da = sio_p_da_ng_m_l
-  ) |>
-  mutate(
-    dummy_date = mdy(dummy_date),
-    sw_date = mdy(sw_date),
-    smp_date = mdy(smp_date),
-    np_date = mdy(np_date),
-    sio_date = mdy(sio_date),
-    common_name = str_to_lower(common_name),
-  )
-
-head(strandings_clean)
-names(strandings_clean)
-```
-
-## Exploratory Data Analysis
-
-
-# Plotting Strandings 
+**Plotting Strandings**
+This plot shows how weekly California sea lion strandings changed over time from 2015 to 2019, helping identify where periods with sharp increases are.
 ```{r}
 ggplot(strandings_clean, aes(x = dummy_date, y = strand_n)) +
-  geom_line() +
-  labs(title = "Weekly California Sea Lion Strandings (2015–2019)",
-    x = "Date",
-    y = "# of Strandings"
-  ) +
-  theme_minimal()
+geom_line() +
+labs(title = "Weekly California Sea Lion Strandings (2015–2019)",
+x = "Date",
+y = "Number of Strandings") 
+theme_minimal()
 ```
 
-
-# Summary counts 
-```{r}
-# weeks with zero strandings
-sum(strandings_clean$strand_n == 0, na.rm = TRUE)
-
-# weeks with positive strandings
-sum(strandings_clean$strand_n > 0, na.rm = TRUE)
-
-# missing counts
-sum(is.na(strandings_clean$strand_n))
-```
+**Plot for Newport Pier** 
+This plot shows how particulate domoic acid concentrations at Newport Pier changed over the 2015 to 2019 time period,  helping us visualize when toxin levels are highest.
 
 ```{r}
-strandings_clean |> 
-  summarise(
-    across(
-      c(stearns_wharf_da,
-        santa_monica_da,
-        newport_da,
-        scripps_da),
-      ~ sum(is.na(.x))
-    )
-  )
+# Plotting only Newport Pier 
+ggplot(strandings_clean, aes(x = dummy_date,y = newport_da))+
+geom_line() +
+labs( title = "Particulate Domoic Acid Concentrations at Newport Pier",
+x = "Date",
+y = "Domoic Acid (ng/mL)") +
+theme_minimal()
 ```
-
-```{r}
-strandings_clean |> 
-  summarise(
-    across(
-      c(stearns_wharf_da,
-        santa_monica_da,
-        newport_da,
-        scripps_da),
-      list(
-        mean = ~ mean(.x, na.rm = TRUE),
-        median = ~ median(.x, na.rm = TRUE),
-        max = ~ max(.x, na.rm = TRUE)
-      )
-    )
-  )
-```
-
-
-# Plot for Stearns Wharf 
-```{r}
-# plotting only stearns wharf 
-ggplot(
-  strandings_clean,
-  aes(x = dummy_date, y = stearns_wharf_da)
-) +
-  geom_line() +
-  labs( title = "Particulate Domoic Acid Concentrations at Stearns Wharf",
-    x = "Date",
-    y = "Domoic Acid (ng/mL)"
-  ) +
-  theme_minimal()
-```
-
-# Plotting all piers 
-```{r}
-# Reshape domoic acid data into long format
-strandings_long <- strandings_clean |> 
-  select(
-    dummy_date,
-    stearns_wharf_da,
-    santa_monica_da,
-    newport_da,
-    scripps_da
-  ) |> 
-  pivot_longer(
-    cols = -dummy_date,
-    names_to = "station",
-    values_to = "p_da"
-  ) |> 
-  mutate(
-    station = recode(
-      station,
-      stearns_wharf_da = "Stearns Wharf",
-      santa_monica_da = "Santa Monica Pier",
-      newport_da = "Newport Pier",
-      scripps_da = "Scripps Pier"
-    )
-  )
-
-# Plot domoic acid concentrations 
-ggplot(strandings_long, aes(x = dummy_date, y = p_da)) +
-  geom_line(na.rm = TRUE) +
-  facet_wrap(~station, ncol = 2) +
-  labs(title = "Particulate Domoic Acid Concentrations Across Monitoring Stations",
-    x = "Date",
-    y = "Domoic Acid (ng/mL)"
-  ) +
-  theme_minimal()
-```
-
-
-## Conceptual Framework
 
 ## Statistical Model
 
-- For my statistical analysis, I plan on running a Poisson regression model. Using this type of model makes sense for this project as I am looking at the weekly sea lion strandings, which is in the form of count data while keeping the weeks when there are zero recorded strandings, which is important to keep in the analysis. 
+**Model Selection**
 
-## Results
+For my statistical analysis, I am fitting a Poisson model mainly because my response variable is count data, looking at the total number of sea lion strandings per month. Months with zero strandings will stay in the analysis because it is important to know when there is no stranding activity. These months can show what conditions look like when strandings don't happen, and they help us see which seasons have higher strandings. I am using monthly totals instead of weekly counts because many weeks have zero strandings. Monthly totals make the analysis more straightforward and still show the relationship between domoic acid and sea lion strandings. 
 
-## Discussion
+The model includes mean particulate domoic acid at Newport Pier as the main predictor. Season is an additional predictor, which is important to include because season can influence domoic acid concentrations through upwelling and warm water events, which can affect the frequency of strandings. 
 
-## Questions 
+**Model Equation**
+
+\log(\mu_i) = \beta_0 + \beta_1 \text{DA}_i + \beta_2 \text{spring}_i + \beta_3 \text{summer}_i + \beta_4 \text{winter}_i
+
+In my model, the response is the log of expected strandings, which is the average number of strandings the model predicts for a month, on the log scale. Beta 0 is the baseline, which is the log of expected strandings in a fall month when domoic acid is zero. Beta 1 is the effect of domoic acid. For each 1 ng/mL increase in monthly mean DA, the log of expected strandings changes by Beta 1. Beta 2, Beta 3, and Beta 4 are the seasonal differences for spring, summer, and winter compared with the fall baseline. These seasons can be turned on and off. If the month we ant to explore is in a given season, that season will turn on to 1, and will turn to 0 if not. 
+
+**Predictor Variable** 
+The predictor variable is going to be the mean particulate domoic acid concentration (ng/mL) at Newport Pier each month. A second predictor variable will be season, to see if there are seasonal patterns in domoic acid increases and stranding increases.
+
+**Response Variable** 
+The response variable is the total number of California Sea lion strandings per month. 
+
+**Hypotheses** 
+
+**H0:** \(\beta_1 = 0\)** Domoic acid concentration does not have an association with the amount of sea lion strandings. 
+ 
+**HA:** \(\beta_1 \neq 0\)**Domoic acid concentration does have an association with the amount of sea lion strandings. 
+​
+ 
+```{r}
+
+pois_model_data <- strandings_clean |> 
+arrange(dummy_date)
+
+# Using months instead of weeks 
+monthly_strandings <- pois_model_data |> 
+  mutate(np_month = floor_date(np_date, unit = "months")) |> 
+  summarize(strand_n = sum(strand_n), # total monthly strandings 
+  newport_da = mean(newport_da), # mean domoic acid concentration 
+  n_weeks = n(), # number of weeks in the month 
+  .by = np_month) |> 
+
+  mutate(season = case_when(
+    between(month(np_month), 3, 5) ~ "spring", # assigning each season with a month number 
+    between(month(np_month), 6, 8) ~ "summer",
+    between(month(np_month), 9, 11) ~ "fall",
+    TRUE ~ "winter"
+  ))
+```
+
+```{r}
+ggplot(monthly_strandings, aes(np_month, strand_n)) +
+  geom_point()
+
+ggplot(monthly_strandings, aes(np_month, newport_da)) +
+  geom_point()
+
+monthly_strandings |> 
+  count(season, strand_n, newport_da) |> 
+  ggplot(aes(newport_da, strand_n)) +
+  geom_point(aes(size = n), alpha = 0.5) + 
+  facet_wrap(~season)
+```
+
+In this plot, domoic acid concentration is on the x-axis and monthly stranding count is on the y-axis, divided by season. The spread is greatest in spring, which has both the highest stranding counts and the highest domoic acid concentrations. The two most noticeable points in the spring panel are at a DA concentration of about 0.11 ng/mL with about 17 strandings, and at about 0.14 ng/mL with about 33 strandings. In the other seasons, most points cluster near 0 ng/mL with low counts.
+
+
+```{r}
+pois_model <- glm( #Fitting the poisson model
+strand_n ~ newport_da + season, #Modeling the sea lion strandings using domoic acid and season
+family = poisson(link = "log"), # Poisson distribution
+data = monthly_strandings)
+summary(pois_model)
+```
+
+```{r}
+exp(coef(pois_model))
+```
+
+```{r}
+# Create a scatterplot
+ggplot(monthly_strandings, aes(x = newport_da, y = strand_n)) +
+geom_point() + 
+geom_smooth(
+method = "glm",
+method.args = list(family = "poisson")
+) +
+labs(
+title = "Domoic Acid and Sea Lion Strandings",
+x = "Domoic Acid in ng/mL at Newport Pier",
+y = "Weekly Sea Lion Stranding Count") + theme_minimal()
+```
+
+## Discussion 
+
+The coefficient for newport_da is 20.19, which I interpret as for every 1 ng/mL increase in domoic acid concentration, the log of expected strandings goes up by 20.19, holding season constant. A 1 ng/mL change is unrealistically large for this data, so a smaller value could be more informative here. 
+
+Multiplying 20.19 × 0.1 = 2.019 tells us that a 0.1 ng/mL increase in domoic acid raises the log of expected strandings by about 2.02. Exponentiating this (e^2.019) gives about 7.5. Based on this model, a 0.1 ng/mL increase in domoic acid is associated with about 7.5 times as many expected monthly strandings.
+
+- add further explanation using p-values 
+- add further explanatino about the exponentiated coefficients 
+
+## Limitations 
+
+- Overdispersion may need to be considered because the counts jump sharply, as seen in the seasonal plot, where values go from 0 or single digits to 17 and 33 strandings. This could infleunce the p-values from the Poisson model making vlaues smaller than they may be otherwise. 
+
+- Only two variables are considered here, Newport Pier domoic acid and season, and only one monitoring site is used. This means the results may not represent domoic acid levels or sea lion exposure across all of Southern California.
+
+- Monthly averaging combines weekly data into months, which can hide small spikes in domoic acid. 
+
+
+## Conclusion 
+
+## References 
+
+**Datasets**
+
+Sea lion strandings (PMMC / Strandings data)
+Smith, J., Cram, J., Berndt, M., Hoard, V., Shultz, D., & Deming, A. (2023). California sea lion stranding records from "Quantifying the linkages between California sea lion (Zalophus californianus) strandings and particulate domoic acid concentrations at piers across Southern California" (Version v1) [Data set]. Zenodo. 
+https://doi.org/10.5281/zenodo.8433164
+
+Newport Pier HAB / particulate domoic acid (Newport HAB)
+CalHABMAP. (n.d.). CalHABMAP – HABs Newport Beach Pier data [Data set]. ERDDAP, CALOOS. Retrieved December 11, 2026, from https://erddap.caloos.org/erddap/tabledap/HABs-NewportBeachPier.html
+
+Coastal upwelling (CUTI)
+Jacox, M. G., Edwards, C. A., Hazen, E. L., & Bograd, S. J. (2018). Coastal upwelling revisited: Ekman, Bakun, and improved upwelling indices for the U.S. West Coast. Journal of Geophysical Research: Oceans, 123(10), 7332–7350. https://doi.org/10.1029/2018JC014187
+
+**Background sources**
+
+Channel Islands Marine & Wildlife Institute. (n.d.). Domoic acid. https://www.cimwi.org/domoic-acid
+
+NOAA National Centers for Coastal Ocean Science. (2017). Defining domoic acid epileptic disease. https://coastalscience.noaa.gov/project/defining-domoic-acid-epileptic-disease/
