@@ -42,12 +42,16 @@ Are monthly changes in particulate domoic acid at Newport Pier associated with c
 
 
 ### DAG Model
+
 A directed acyclic graph (DAG) is used here because the relationship between domoic acid and strandings may look simple, but several other factors could be involved. Season and water temperature can affect both domoic acid and strandings, so they could create an association even if domoic acid isn't the direct cause. The DAG helps me decide what to account for in the model and what to treat as a limitation.
 
 **Response variable:** total sea lion strandings per month.
-- **Predictor variable:** Mean particulate domoic acid concentration (ng/mL) at Newport Pier in the month.
-- **H0:** There is no association between monthly mean domoic acid and monthly sea lion strandings.
-- **HA:** There is an association between monthly mean domoic acid and monthly sea lion strandings.
+
+**Predictor variable:** Mean particulate domoic acid concentration (ng/mL) at Newport Pier in the month.
+
+**H0:** There is no association between monthly mean domoic acid and monthly sea lion strandings.
+
+**HA:** There is an association between monthly mean domoic acid and monthly sea lion strandings.
 
 ```{mermaid}
 
@@ -75,9 +79,11 @@ flowchart LR
 
 ```
 
-- **Confounders:** season, and through it warm water events and upwelling, which influence domoic acid and strandings.
-- **Upstream causes of DA:** warm water events and upwelling lead to harmful algal blooms, which produce domoic acid.
-- **Other causes of strandings:** sea lion population, external stranding reasons, and rescue effort affect the number of strandings but not DA, so they are not confounders. They are noted as limitations.
+**Confounders:** season, and through it warm water events and upwelling, which influence domoic acid and strandings.
+
+**Upstream causes of DA:** warm water events and upwelling lead to harmful algal blooms, which produce domoic acid.
+
+**Other causes of strandings:** sea lion population, external stranding reasons, and rescue effort affect the number of strandings but not DA, so they are not confounders. They are noted as limitations.
 
 ### Data Cleaning
 
@@ -94,9 +100,9 @@ library(knitr)
 **Reading in Data**
 ```{r}
 #| code-fold: true
-pmmc_data <- read_csv(here("sea-lion-strandings-socal", "data", "PMMC_Finalized.csv"))
+pmmc_data <- read_csv(here( "data", "PMMC_Finalized.csv"))
 
-strandings_data <- read_csv(here( "sea-lion-strandings-socal", "data", "Summarized CSL Strandings_Pier DA.csv"))
+strandings_data <- read_csv(here( "data", "Summarized CSL Strandings_Pier DA.csv"))
 
 ```
 
@@ -202,14 +208,13 @@ ggplot(strandings_clean, aes(x = dummy_date, y = strand_n)) +
 geom_line() +
 labs(title = "Weekly California Sea Lion Strandings (2015–2019)",
 x = "Date",
-y = "Number of Strandings") 
+y = "Number of Strandings") + 
 theme_minimal()
 ```
 
 **Plot for Newport Pier** 
 
 This plot shows how particulate domoic acid concentrations at Newport Pier changed over the 2015 to 2019 time period,  helping us visualize when toxin levels are highest.
-
 ```{r}
 # Plotting only Newport Pier 
 ggplot(strandings_clean, aes(x = dummy_date,y = newport_da))+
@@ -293,6 +298,10 @@ monthly_strandings |>
   facet_wrap(~season)
 ```
 
+**Fitting the Poisson model** 
+
+This chunk of code is fitting a Poisson regression that predicts the monthly sea lion strandings from mean Newport Pier domoic acid and adds season to the model. A table of the estimates, standard error, z values, and p-values are also created.
+
 ```{r}
 #| code-fold: true
 pois_model <- glm( #Fitting the poisson model
@@ -307,6 +316,9 @@ kable(coef(summary(pois_model)),
       caption = "Poisson model of monthly sea lion strandings")
 ```
 
+**Exponentiating the Model Coefficient**
+
+This code exponentiates the Poisson model's coefficients, so each value should show how many times the expected number of strandings is multiplied. 
 ```{r}
 #| code-fold: true
 exp(coef(pois_model))
@@ -317,16 +329,21 @@ kable(exp(coef(pois_model)),
       caption = "Exponentiated Coefficients from the Poisson model")
 ```
 
+**Calculating Confidence Intervals** 
+
+This code exponentiates the model coefficients with the 95% confidence intervals.
 ```{r}
 #| code-fold: true
 ci <- exp(cbind(`Rate ratio` = coef(pois_model), confint(pois_model)))
 
 kable(ci, digits = 3,
       col.names = c("Exponentiated Coefficient", "CI low (2.5%)", "CI high (97.5%)"),
-      caption = "Exponentiated coefficents with 95% confidence intervals")
+      caption = ("Exponentiated coefficents with 95% confidence intervals"))
 ```
 
+**Plotting the fitted Poisson model** 
 
+This code creates a scatterplot of Newport Pier domoic acid against monthly sea lion strandings, along with a fitted Poisson regression curve. This is an important visualization because it helps us see the expected number of monthly strandings as domoic acid increases. We can see that strandings rise slowly and then increase sharply as domoic acid concentrations get higher. The curve goes upward because of the log scale used by the Poisson model, so each increase in domoic acid concentration in ng/mL is multiplied into the expected number of strandings instead of being added to it, which makes the curve steeper at as concentration increase. 
 ```{r}
 #| code-fold: true
 # Create a scatterplot
@@ -339,7 +356,7 @@ method.args = list(family = "poisson")
 labs(
 title = "Domoic Acid and Sea Lion Strandings",
 x = "Domoic Acid in ng/mL at Newport Pier",
-y = "Weekly Sea Lion Stranding Count") + theme_minimal()
+y = "Monthly Sea Lion Stranding Count") + theme_minimal()
 ```
 
 ### Discussion 
@@ -355,9 +372,9 @@ Looking at the p-values, newport_da is significant with a p-value of  0, showing
 This analysis has several limitations. The Poisson model assumes the variance equals the mean, but the counts jump from single digits to 17 and 33, so overdispersion is likely and the p-values may be too small. The result also leans heavily on those two extreme spring months, which probably explains the very large coefficient and wide confidence interval. The model only includes Newport Pier domoic acid and season, so it leaves out other causes of strandings, such as sea lion population, rescue effort, and other external reasons. Using a single pier may not represent exposure across Southern California, and averaging weekly values into months can hide short spikes in domoic acid. Finally, the data are observational, so the results show an association rather than proof that domoic acid causes strandings.
 
 
-
 ### Conclusion 
 
+In this analysis, I tried to see whether monthly changes in particulate domoic acid at Newport Pier were associated with strandings of California sea lions. A Poisson model was used because the response variable is count data, in the form of the number of strandings per month, and by using this model, it was found that monthly mean domoic acid and sea lion strandings are positively associated, after accounting for season. There was a strong positive association of p = 0 for domoic acid at Newport Pier (newport_da), so we reject the null hypothesis that domoic acid has no association with strandings. Based on the values from the model, we can interpret that a 0.1 ng/mL increase in monthly mean domoic acid was associated with about 7.5 times as many expected monthly strandings. The fitted curve visualization helps us see that there is a curved, upward trend, with strandings rising slowly at low domoic acid concentrations and increasing sharply at higher concentrations. This is a baseline analysis of this topic, but it does, at a minimum, show that there is an association between domoic acid and sea lion strandings. Future analysis could be more extensive, incorporating upwelling data, water temperature, and storm data to see if harmful algal blooms and domoic acid are driven by these environmental conditions, and if there is a stronger seasonal pattern.
 
 
 
