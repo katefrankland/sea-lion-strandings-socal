@@ -2,6 +2,7 @@
 
 
 ![California sea lion](https://www.marinemammalcenter.org/storage/app/uploads/public/ab9/9ae/ca9/thumb__635_500_0_0_crop.jpg)
+
 Image Source: The Marine Mammal Center.
 
 ## Project Overview
@@ -17,7 +18,6 @@ This repository contains:
 
 - `data/`
 - `docs/`
-- `output/`
 - `R/`
 - `reports/`
 - `README.md`
