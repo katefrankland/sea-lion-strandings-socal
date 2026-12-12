@@ -12,6 +12,8 @@ execute:
   message: false
 ---
 
+![Sea Lion Image, Source: Marine Mammal Center](images/sea-lions-222.jpg)
+
 
 ### Introduction
 
@@ -378,3 +380,6 @@ Jacox, M. G., Edwards, C. A., Hazen, E. L., & Bograd, S. J. (2018). Coastal upwe
 Channel Islands Marine & Wildlife Institute. (n.d.). Domoic acid. https://www.cimwi.org/domoic-acid
 
 NOAA National Centers for Coastal Ocean Science. (2017). Defining domoic acid epileptic disease. https://coastalscience.noaa.gov/project/defining-domoic-acid-epileptic-disease/
+
+**Image**
+The Marine Mammal Center. (2025, April 23). Achievements in ocean health. https://www.marinemammalcenter.org/news/achievements-in-ocean-health
