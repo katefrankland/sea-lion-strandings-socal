@@ -76,6 +76,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="blog-post_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="blog-post_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="blog-post_files/libs/bootstrap/bootstrap-9dd7721550c253e6efb7c8fb0926b766.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="blog-post_files/libs/quarto-diagram/mermaid.min.js"></script>
+<script src="blog-post_files/libs/quarto-diagram/mermaid-init.js"></script>
+<link href="blog-post_files/libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 </head>
@@ -88,28 +91,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#analyzing-the-relationship-between-southern-california-harmful-algal-blooms-and-sea-lion-strandings-20152019" id="toc-analyzing-the-relationship-between-southern-california-harmful-algal-blooms-and-sea-lion-strandings-20152019" class="nav-link active" data-scroll-target="#analyzing-the-relationship-between-southern-california-harmful-algal-blooms-and-sea-lion-strandings-20152019"><span class="header-section-number">0.1</span> Analyzing the relationship between Southern California Harmful Algal Blooms and Sea Lion Strandings (2015–2019)</a></li>
+  <li><a href="#analyzing-the-relationship-between-southern-california-harmful-algal-blooms-and-sea-lion-strandings-from-2015-to-2019" id="toc-analyzing-the-relationship-between-southern-california-harmful-algal-blooms-and-sea-lion-strandings-from-2015-to-2019" class="nav-link active" data-scroll-target="#analyzing-the-relationship-between-southern-california-harmful-algal-blooms-and-sea-lion-strandings-from-2015-to-2019"><span class="header-section-number">0.1</span> Analyzing the relationship between Southern California Harmful Algal Blooms and Sea Lion Strandings from 2015 to 2019</a></li>
   <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction"><span class="header-section-number">0.2</span> Introduction</a></li>
   <li><a href="#research-question" id="toc-research-question" class="nav-link" data-scroll-target="#research-question"><span class="header-section-number">0.3</span> Research Question</a></li>
-  <li><a href="#data-and-methods" id="toc-data-and-methods" class="nav-link" data-scroll-target="#data-and-methods"><span class="header-section-number">1</span> Data and Methods</a>
+  <li><a href="#about-the-data" id="toc-about-the-data" class="nav-link" data-scroll-target="#about-the-data"><span class="header-section-number">0.4</span> About the data</a></li>
+  <li><a href="#dag-model" id="toc-dag-model" class="nav-link" data-scroll-target="#dag-model"><span class="header-section-number">0.5</span> DAG Model</a></li>
+  <li><a href="#data-cleaning" id="toc-data-cleaning" class="nav-link" data-scroll-target="#data-cleaning"><span class="header-section-number">0.6</span> Data Cleaning</a></li>
+  <li><a href="#loading-libraries" id="toc-loading-libraries" class="nav-link" data-scroll-target="#loading-libraries"><span class="header-section-number">1</span> Loading Libraries</a></li>
+  <li><a href="#cleaning-data" id="toc-cleaning-data" class="nav-link" data-scroll-target="#cleaning-data"><span class="header-section-number">2</span> Cleaning Data</a></li>
+  <li><a href="#summary-counts" id="toc-summary-counts" class="nav-link" data-scroll-target="#summary-counts"><span class="header-section-number">3</span> Summary counts</a>
   <ul class="collapse">
-  <li><a href="#data-cleaning" id="toc-data-cleaning" class="nav-link" data-scroll-target="#data-cleaning"><span class="header-section-number">1.1</span> Data Cleaning</a></li>
-  </ul></li>
-  <li><a href="#loading-libraries" id="toc-loading-libraries" class="nav-link" data-scroll-target="#loading-libraries"><span class="header-section-number">2</span> Loading Libraries</a></li>
-  <li><a href="#cleaning-data" id="toc-cleaning-data" class="nav-link" data-scroll-target="#cleaning-data"><span class="header-section-number">3</span> Cleaning Data</a>
-  <ul class="collapse">
-  <li><a href="#exploratory-data-analysis" id="toc-exploratory-data-analysis" class="nav-link" data-scroll-target="#exploratory-data-analysis"><span class="header-section-number">3.1</span> Exploratory Data Analysis</a></li>
-  </ul></li>
-  <li><a href="#plotting-strandings" id="toc-plotting-strandings" class="nav-link" data-scroll-target="#plotting-strandings"><span class="header-section-number">4</span> Plotting Strandings</a></li>
-  <li><a href="#summary-counts" id="toc-summary-counts" class="nav-link" data-scroll-target="#summary-counts"><span class="header-section-number">5</span> Summary counts</a></li>
-  <li><a href="#plot-for-stearns-wharf" id="toc-plot-for-stearns-wharf" class="nav-link" data-scroll-target="#plot-for-stearns-wharf"><span class="header-section-number">6</span> Plot for Stearns Wharf</a></li>
-  <li><a href="#plotting-all-piers" id="toc-plotting-all-piers" class="nav-link" data-scroll-target="#plotting-all-piers"><span class="header-section-number">7</span> Plotting all piers</a>
-  <ul class="collapse">
-  <li><a href="#conceptual-framework" id="toc-conceptual-framework" class="nav-link" data-scroll-target="#conceptual-framework"><span class="header-section-number">7.1</span> Conceptual Framework</a></li>
-  <li><a href="#statistical-model" id="toc-statistical-model" class="nav-link" data-scroll-target="#statistical-model"><span class="header-section-number">7.2</span> Statistical Model</a></li>
-  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results"><span class="header-section-number">7.3</span> Results</a></li>
-  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion"><span class="header-section-number">7.4</span> Discussion</a></li>
-  <li><a href="#questions" id="toc-questions" class="nav-link" data-scroll-target="#questions"><span class="header-section-number">7.5</span> Questions</a></li>
+  <li><a href="#initial-visualizations" id="toc-initial-visualizations" class="nav-link" data-scroll-target="#initial-visualizations"><span class="header-section-number">3.1</span> Initial Visualizations</a></li>
+  <li><a href="#statistical-model" id="toc-statistical-model" class="nav-link" data-scroll-target="#statistical-model"><span class="header-section-number">3.2</span> Statistical Model</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -141,348 +134,237 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="analyzing-the-relationship-between-southern-california-harmful-algal-blooms-and-sea-lion-strandings-20152019" class="level2" data-number="0.1">
-<h2 data-number="0.1" class="anchored" data-anchor-id="analyzing-the-relationship-between-southern-california-harmful-algal-blooms-and-sea-lion-strandings-20152019"><span class="header-section-number">0.1</span> Analyzing the relationship between Southern California Harmful Algal Blooms and Sea Lion Strandings (2015–2019)</h2>
+<section id="analyzing-the-relationship-between-southern-california-harmful-algal-blooms-and-sea-lion-strandings-from-2015-to-2019" class="level2" data-number="0.1">
+<h2 data-number="0.1" class="anchored" data-anchor-id="analyzing-the-relationship-between-southern-california-harmful-algal-blooms-and-sea-lion-strandings-from-2015-to-2019"><span class="header-section-number">0.1</span> Analyzing the relationship between Southern California Harmful Algal Blooms and Sea Lion Strandings from 2015 to 2019</h2>
 </section>
 <section id="introduction" class="level2" data-number="0.2">
 <h2 data-number="0.2" class="anchored" data-anchor-id="introduction"><span class="header-section-number">0.2</span> Introduction</h2>
-<ul>
-<li><p>For my project, I am interested in the relationship between particulate domoic acid concentrations in Southern California and the reported sea lion stradings between 2015 to 2019.</p></li>
-<li><p>Domoic acid is a toxin produced by harmful algae. These algae can form harmful algal blooms, which can also be associated with red tides. Domoic acid makes its way through the marine food web, as species feed off the algae, contaminating organisms that are then consumed by larger marine animals. As the toxins accumulate in prey, predators consume them, resulting in illness. Domoic acid exposure can impact the nervous system, causing seizures and abnormal behavior for sea lions, causing them to strand on beaches. Most of the time, rescue and reahbilitation is neccessary to monitor the neurological symptons the sea lion is experiencing and help them in their recovery.</p></li>
-</ul>
+<p>For my project, I am interested in the relationship between particulate domoic acid concentrations in Southern California and the reported sea lion stradings between 2015 to 2019.</p>
+<p>Domoic acid is a toxin produced by harmful algae. These algae can form harmful algal blooms, which can also be associated with red tides. Domoic acid makes its way through the marine food web, as species feed off the algae, contaminating organisms that are then consumed by larger marine animals. As the toxins accumulate in prey, predators consume them, resulting in illness. Domoic acid exposure can impact the nervous system, causing seizures and abnormal behavior for sea lions, causing them to strand on beaches. Most of the time, rescue and reahbilitation is neccessary to monitor the neurological symptons the sea lion is experiencing and help them in their recovery.</p>
 </section>
 <section id="research-question" class="level2" data-number="0.3">
 <h2 data-number="0.3" class="anchored" data-anchor-id="research-question"><span class="header-section-number">0.3</span> Research Question</h2>
 <p>Are Sea lion strandings associated with high domoic acid conentrations in California between 2015 to 2019?</p>
 </section>
-<section id="data-and-methods" class="level1" data-number="1">
-<h1 data-number="1"><span class="header-section-number">1</span> Data and Methods</h1>
-<section id="data-cleaning" class="level2" data-number="1.1">
-<h2 data-number="1.1" class="anchored" data-anchor-id="data-cleaning"><span class="header-section-number">1.1</span> Data Cleaning</h2>
+<section id="about-the-data" class="level2" data-number="0.4">
+<h2 data-number="0.4" class="anchored" data-anchor-id="about-the-data"><span class="header-section-number">0.4</span> About the data</h2>
+<ol type="1">
+<li>First dataset is from the pacific marine mammla cetner, including information such as date, age, sex, location, and outcome</li>
+<li>CUTI data, the coastal upwelling transport index</li>
+<li>Newport Beach HAB dataset, contains measuremetns associated with HAB’s around the Newport pier. Includes Particulate Domoic Acid Concentrations</li>
+<li>Summarized CSL strandings and pier DA dataset , provides weekly stranding counts and domoic acid concetnrations and stearns wharf, santa monica pier, newport pier, and scripps pier</li>
+</ol>
 </section>
+<section id="dag-model" class="level2" data-number="0.5">
+<h2 data-number="0.5" class="anchored" data-anchor-id="dag-model"><span class="header-section-number">0.5</span> DAG Model</h2>
+<ul>
+<li>The response variable is the weekly sea lion stranding count</li>
+<li>The predictor variable is particulate domoic acid concentration two weeks prior to a stranding</li>
+<li>H0 : There is no association betwen particulate domoic acid concentrations two weeks prior to a stranding, and the weekly sea lion stranding count</li>
+<li>HA : There is an assocation between particulate domoic acid conentartions two weeks prior to a stranding, and the weekly sea lion stranding count</li>
+</ul>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart LR 
+
+Season --&gt;|1| Warm Water Events(Warm Water Events)
+Season --&gt; |2|Upwelling CUTI(Upwelling CUTI) 
+Season --&gt; |3|Sea Lion Strandings Strandings(Sea Lion Strandings) 
+
+Warm Water Events --&gt; |4|Harmful Algal Blooms
+Upwelling CUTI --&gt; |5| Harmful Algal Blooms
+
+Harmful Algal Blooms --&gt; |6| Particulate Domoic Acid Concentrations
+Particulate Domoic Acid Concentration --&gt; |7| Sea Lion Strandings
+Sea Lion Population --&gt; |8| Sea Lion Strandings 
+External Stranding Reasons --&gt; |9| Sea Lion Strandings
+
+Rescue Efforts --&gt; |10| Sea Lion Strandings
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<ul>
+<li>Confounders would be season, warm water events, and upwelling. These can all influence domoic acid concentration, which would have an affect on if a sea lion stranding occured or not. Sea lion population could be a confounder as well as population size could influence the number of strandings</li>
+<li>Mediators based on the DAG would be harmful algal blooms and paticulate domoic acid concentrations. HABs are influenced by enironmental conditiosn including water temperature and upwelling. This can lead to algal blooms that produce domoic acid, which can harm sea lions.</li>
+</ul>
 </section>
-<section id="loading-libraries" class="level1" data-number="2">
-<h1 data-number="2"><span class="header-section-number">2</span> Loading Libraries</h1>
+<section id="data-cleaning" class="level2" data-number="0.6">
+<h2 data-number="0.6" class="anchored" data-anchor-id="data-cleaning"><span class="header-section-number">0.6</span> Data Cleaning</h2>
+</section>
+<section id="loading-libraries" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Loading Libraries</h1>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Loading Libraries </span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Loading Libraries</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(janitor)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lubridate)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(janitor)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lubridate)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="cleaning-data" class="level1" data-number="3">
-<h1 data-number="3"><span class="header-section-number">3</span> Cleaning Data</h1>
+<section id="cleaning-data" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Cleaning Data</h1>
+<p>** Pacific Marine Mammal Center Data Cleaning**</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load domoic acid/sea lion data </span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>pmmc_data <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/PMMC_2015_19_DA_SeaLionrecords_2023_Finalized.csv"</span>)</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(pmmc_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 23
-  date      Disposition field_number  Name  Age   Sex   DA_case Seizure Abortion
-  &lt;chr&gt;     &lt;chr&gt;       &lt;chr&gt;         &lt;chr&gt; &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;   &lt;chr&gt;   &lt;chr&gt;   
-1 1/1/2015  released    PMMC-Z-15-01… Prima Adult F     non DA… no sei… no abor…
-2 1/1/2015  expired     PMMC-Z-15-01… Deuce Adult F     non DA… no sei… no abor…
-3 1/16/2015 expired     PMMC-Z-15-01… Media Adult F     DA case seizure no abor…
-4 1/27/2015 released    PMMC-Z-15-01… Dee-… Adult F     non DA… no sei… no abor…
-5 1/31/2015 expired     PMMC-Z-15-01… Marg… Adult F     non DA… no sei… no abor…
-6 2/1/2015  expired     PMMC-Z-15-02… Pat   Adult F     non DA… no sei… no abor…
-# ℹ 14 more variables: Time &lt;chr&gt;, Location &lt;chr&gt;, Cause_of_Stranding &lt;chr&gt;,
-#   Weight_in_kg &lt;chr&gt;, Weight_lbs &lt;dbl&gt;, Comments &lt;chr&gt;, common_name &lt;chr&gt;,
-#   Lat &lt;dbl&gt;, lat_units_original &lt;chr&gt;, Lon &lt;dbl&gt;, lon_units_original &lt;chr&gt;,
-#   julienday &lt;dbl&gt;, week &lt;dbl&gt;, ...23 &lt;chr&gt;</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Read in sea lion stranding data </span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(here)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(here)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>pmmc_data <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="fu">here</span>(<span class="st">"data"</span>, <span class="st">"PMMC_Finalized.csv"</span>))</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>cuti_data       <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="fu">here</span>(<span class="st">"data"</span>, <span class="st">"CUTI_monthly.csv"</span>))</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>hab_data        <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="fu">here</span>(<span class="st">"data"</span>, <span class="st">"HABs-NewportBeachPier_6165_62f3_eab7.csv"</span>))</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>strandings_data <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="fu">here</span>(<span class="st">"data"</span>, <span class="st">"Summarized CSL Strandings_Pier DA.csv"</span>))</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co">#pmmc_data &lt;- read_csv(here("sea-lion-strandings-socal", "data", "PMMC_Finalized.csv"))</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="co">#Cleaning pmmc data</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>pmmc_clean <span class="ot">&lt;-</span> pmmc_data <span class="sc">|&gt;</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="fu">clean_names</span>() <span class="sc">|&gt;</span> <span class="co"># lowercase column names </span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="fu">mutate</span>(</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="at">date =</span> <span class="fu">mdy</span>(date), <span class="co"># Converting date</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="at">age =</span> <span class="fu">str_to_lower</span>(age), <span class="co"># Making entries lowercase</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="at">sex =</span> <span class="fu">str_to_lower</span>(sex), <span class="co"># Making entries lowercase</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="at">disposition =</span> <span class="fu">str_to_lower</span>(disposition), <span class="co"># Making entries lowercase</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="at">location =</span> <span class="fu">str_to_lower</span>(location) <span class="co"># Making entries lowercase</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(pmmc_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code> [1] "date"               "Disposition"        "field_number"      
- [4] "Name"               "Age"                "Sex"               
- [7] "DA_case"            "Seizure"            "Abortion"          
-[10] "Time"               "Location"           "Cause_of_Stranding"
-[13] "Weight_in_kg"       "Weight_lbs"         "Comments"          
-[16] "common_name"        "Lat"                "lat_units_original"
-[19] "Lon"                "lon_units_original" "julienday"         
-[22] "week"               "...23"             </code></pre>
-</div>
-</div>
+<p><strong>Coastal Upwelling Transport Index Data Cleaning</strong></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Cleaning pmmc data </span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>pmmc_clean <span class="ot">&lt;-</span> pmmc_data <span class="sc">|&gt;</span> </span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clean_names</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">date =</span> <span class="fu">mdy</span>(date),</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">age =</span> <span class="fu">str_to_lower</span>(age),</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">sex =</span> <span class="fu">str_to_lower</span>(sex),</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">disposition =</span> <span class="fu">str_to_lower</span>(disposition),</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">location =</span> <span class="fu">str_to_lower</span>(location)</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(pmmc_clean)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 23
-  date       disposition field_number name  age   sex   da_case seizure abortion
-  &lt;date&gt;     &lt;chr&gt;       &lt;chr&gt;        &lt;chr&gt; &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;   &lt;chr&gt;   &lt;chr&gt;   
-1 2015-01-01 released    PMMC-Z-15-0… Prima adult f     non DA… no sei… no abor…
-2 2015-01-01 expired     PMMC-Z-15-0… Deuce adult f     non DA… no sei… no abor…
-3 2015-01-16 expired     PMMC-Z-15-0… Media adult f     DA case seizure no abor…
-4 2015-01-27 released    PMMC-Z-15-0… Dee-… adult f     non DA… no sei… no abor…
-5 2015-01-31 expired     PMMC-Z-15-0… Marg… adult f     non DA… no sei… no abor…
-6 2015-02-01 expired     PMMC-Z-15-0… Pat   adult f     non DA… no sei… no abor…
-# ℹ 14 more variables: time &lt;chr&gt;, location &lt;chr&gt;, cause_of_stranding &lt;chr&gt;,
-#   weight_in_kg &lt;chr&gt;, weight_lbs &lt;dbl&gt;, comments &lt;chr&gt;, common_name &lt;chr&gt;,
-#   lat &lt;dbl&gt;, lat_units_original &lt;chr&gt;, lon &lt;dbl&gt;, lon_units_original &lt;chr&gt;,
-#   julienday &lt;dbl&gt;, week &lt;dbl&gt;, x23 &lt;chr&gt;</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load CUTI data</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">#cuti_data &lt;- read_csv("sea-lion-strandings-socal", "data", "CUTI_monthly.csv") </span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Cleaning CUTI data</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>cuti_clean <span class="ot">&lt;-</span> cuti_data <span class="sc">|&gt;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">clean_names</span>() <span class="sc">|&gt;</span> <span class="co"># Making the column names lowercase</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">filter</span>(year <span class="sc">&gt;=</span> <span class="dv">2015</span>, year <span class="sc">&lt;=</span> <span class="dv">2019</span>) <span class="sc">|&gt;</span> <span class="co"># Filtering years to be between 2015 to 2019</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="fu">mutate</span>(<span class="at">month =</span> <span class="fu">as.integer</span>(month) <span class="co"># Making months an integer</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(pmmc_clean)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code> [1] "date"               "disposition"        "field_number"      
- [4] "name"               "age"                "sex"               
- [7] "da_case"            "seizure"            "abortion"          
-[10] "time"               "location"           "cause_of_stranding"
-[13] "weight_in_kg"       "weight_lbs"         "comments"          
-[16] "common_name"        "lat"                "lat_units_original"
-[19] "lon"                "lon_units_original" "julienday"         
-[22] "week"               "x23"               </code></pre>
-</div>
-</div>
+<p><strong>Harmful Alga Bloom Data Cleaning</strong></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load CUTI data</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>cuti_data <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/CUTI_monthly.csv"</span>)</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(cuti_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 19
-   year month `31N` `32N` `33N` `34N` `35N` `36N` `37N`  `38N` `39N` `40N`
-  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
-1  1988     1 0.032 0.231 0.218 0.375 0.466 0.533 0.211  0.14  0.24  0.192
-2  1988     2 0.008 0.121 0.156 0.189 0.319 0.593 0.246  0.588 0.68  0.668
-3  1988     3 0.284 0.308 0.29  0.806 1.28  0.937 1.20   0.874 1.57  0.949
-4  1988     4 0.335 0.3   0.255 0.496 0.754 0.299 0.329 -0.026 0.725 0.299
-5  1988     5 0.563 0.575 0.587 1.10  1.47  1.09  1.10   0.857 1.55  1.13 
-6  1988     6 0.208 0.367 0.38  0.576 0.92  0.911 0.62   1.03  1.89  1.47 
-# ℹ 7 more variables: `41N` &lt;dbl&gt;, `42N` &lt;dbl&gt;, `43N` &lt;dbl&gt;, `44N` &lt;dbl&gt;,
-#   `45N` &lt;dbl&gt;, `46N` &lt;dbl&gt;, `47N` &lt;dbl&gt;</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Read in Newport Beach HAB data</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">#hab_data &lt;- read_csv("sea-lion-strandings-socal/data/HABs-NewportBeachPier_6165_62f3_eab7.csv") </span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Cleaning Newport HAB data</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>hab_clean <span class="ot">&lt;-</span> hab_data <span class="sc">|&gt;</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">clean_names</span>() <span class="sc">|&gt;</span> <span class="co"># Making  the column names lowercase</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="fu">mutate</span>( <span class="at">time =</span> <span class="fu">ymd_hms</span>(time),<span class="co"># Converting to date time format </span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="at">temp =</span> <span class="fu">as.numeric</span>(temp), <span class="co"># Converting to numeric data type</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="at">avg_chloro =</span> <span class="fu">as.numeric</span>(avg_chloro), <span class="co"># Converting to numeric data type</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="at">nitrate =</span> <span class="fu">as.numeric</span>(nitrate), <span class="co"># COnverting to numeric data type</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="at">p_da =</span> <span class="fu">as.numeric</span>(p_da), <span class="co"># Converting to numeric data type </span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="at">pseudo_nitzschia_delicatissima_group =</span> <span class="fu">as.numeric</span>(pseudo_nitzschia_delicatissima_group), <span class="co"># Convert to numeric data type</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="at">pseudo_nitzschia_seriata_group =</span> <span class="fu">as.numeric</span>(pseudo_nitzschia_seriata_group)) <span class="sc">|&gt;</span><span class="co"># Convert to numeric data type </span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="fu">mutate</span>( <span class="at">location_code =</span> <span class="fu">str_to_lower</span>(location_code))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(cuti_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code> [1] "year"  "month" "31N"   "32N"   "33N"   "34N"   "35N"   "36N"   "37N"  
-[10] "38N"   "39N"   "40N"   "41N"   "42N"   "43N"   "44N"   "45N"   "46N"  
-[19] "47N"  </code></pre>
-</div>
-</div>
+<p><strong>Sea Lion Strandings Data Cleaning</strong></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Cleaning CUTI data </span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>cuti_clean <span class="ot">&lt;-</span> cuti_data <span class="sc">|&gt;</span> </span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clean_names</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(year <span class="sc">&gt;=</span> <span class="dv">2015</span>, year <span class="sc">&lt;=</span> <span class="dv">2019</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">month =</span> <span class="fu">as.integer</span>(month)</span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(cuti_clean)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 19
-   year month   x31n  x32n   x33n   x34n  x35n   x36n   x37n   x38n   x39n
-  &lt;dbl&gt; &lt;int&gt;  &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;
-1  2015     1 -0.284 0.095 -0.069 -0.417 0.003 -0.01  -0.049 -0.243 -0.017
-2  2015     2  0.017 0.17  -0.011 -0.11  0.147  0.017 -0.092 -0.127  0.166
-3  2015     3 -0.01  0.111  0.004 -0.006 0.582  0.431  0.248  0.31   0.559
-4  2015     4  0.432 0.379  0.361  0.679 1.18   1.14   0.824  1.39   1.52 
-5  2015     5  0.538 0.557  0.64   0.822 0.825  0.687  0.472  0.716  1.49 
-6  2015     6  0.439 0.588  0.401  0.567 0.703  0.574  0.378  0.451  0.978
-# ℹ 8 more variables: x40n &lt;dbl&gt;, x41n &lt;dbl&gt;, x42n &lt;dbl&gt;, x43n &lt;dbl&gt;,
-#   x44n &lt;dbl&gt;, x45n &lt;dbl&gt;, x46n &lt;dbl&gt;, x47n &lt;dbl&gt;</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load strandings data</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co">#strandings_data &lt;- read_csv("sea-lion-strandings-socal/data/Summarized CSL Strandings_Pier DA.csv")</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Cleaning the strandings data</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>strandings_clean <span class="ot">&lt;-</span> strandings_data <span class="sc">|&gt;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="fu">clean_names</span>() <span class="sc">|&gt;</span> <span class="co"># lowercase column names </span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="fu">rename</span>(<span class="at">stearns_wharf_pier =</span> location_10,</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="at">santa_monica_pier =</span> location_17,</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="at">newport_pier =</span> location_24,</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="at">scripps_pier =</span> location_31,</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="at">stearns_wharf_da =</span> sw_p_da_ng_m_l,</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="at">santa_monica_da =</span> smp_p_da_ng_m_l,</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="at">newport_da =</span> np_p_da_ng_m_l,</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="at">scripps_da =</span> sio_p_da_ng_m_l) <span class="sc">|&gt;</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="fu">mutate</span>(<span class="at">dummy_date =</span> <span class="fu">mdy</span>(dummy_date), <span class="co"># Convert to date format </span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="at">sw_date =</span> <span class="fu">mdy</span>(sw_date),</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="at">smp_date =</span> <span class="fu">mdy</span>(smp_date),</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="at">np_date =</span> <span class="fu">mdy</span>(np_date),</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="at">sio_date =</span> <span class="fu">mdy</span>(sio_date),</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a><span class="at">common_name =</span> <span class="fu">str_to_lower</span>(common_name)) <span class="co"># making species names lowercase </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(cuti_clean)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code> [1] "year"  "month" "x31n"  "x32n"  "x33n"  "x34n"  "x35n"  "x36n"  "x37n" 
-[10] "x38n"  "x39n"  "x40n"  "x41n"  "x42n"  "x43n"  "x44n"  "x45n"  "x46n" 
-[19] "x47n" </code></pre>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load Newport Beach HAB data</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>hab_data <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/HABs-NewportBeachPier_6165_62f3_eab7.csv"</span>)</span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(hab_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 9
-  Location_Code SampleID time                 Temp     Avg_Chloro Nitrate pDA  
-  &lt;chr&gt;         &lt;chr&gt;    &lt;chr&gt;                &lt;chr&gt;    &lt;chr&gt;      &lt;chr&gt;   &lt;chr&gt;
-1 &lt;NA&gt;          &lt;NA&gt;     UTC                  degree_C mg/m3      uM      ng/mL
-2 NP            NP010515 2015-01-05T20:00:00Z 16.2     1.1        0.0     0.0  
-3 NP            NP011215 2015-01-12T16:40:00Z 15.8     1.5        0.0     0.0  
-4 NP            NP012015 2015-01-20T17:30:00Z 16.4     1.6        0.0     0.0  
-5 NP            NP012615 2015-01-26T16:30:00Z 16.2     1.14       0.0     0.0  
-6 NP            NP020215 2015-02-02T17:00:00Z 16.2     1.77       0.43    0.0  
-# ℹ 2 more variables: Pseudo_nitzschia_delicatissima_group &lt;chr&gt;,
-#   Pseudo_nitzschia_seriata_group &lt;chr&gt;</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(hab_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] "Location_Code"                       
-[2] "SampleID"                            
-[3] "time"                                
-[4] "Temp"                                
-[5] "Avg_Chloro"                          
-[6] "Nitrate"                             
-[7] "pDA"                                 
-[8] "Pseudo_nitzschia_delicatissima_group"
-[9] "Pseudo_nitzschia_seriata_group"      </code></pre>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Cleaning Newport HAB data </span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>hab_clean <span class="ot">&lt;-</span> hab_data <span class="sc">|&gt;</span> </span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clean_names</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">time =</span> <span class="fu">ymd_hms</span>(time),</span>
-<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">temp =</span> <span class="fu">as.numeric</span>(temp),</span>
-<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">avg_chloro =</span> <span class="fu">as.numeric</span>(avg_chloro),</span>
-<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">nitrate =</span> <span class="fu">as.numeric</span>(nitrate),</span>
-<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">p_da =</span> <span class="fu">as.numeric</span>(p_da),</span>
-<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">pseudo_nitzschia_delicatissima_group =</span></span>
-<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>      <span class="fu">as.numeric</span>(pseudo_nitzschia_delicatissima_group),</span>
-<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">pseudo_nitzschia_seriata_group =</span></span>
-<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a>      <span class="fu">as.numeric</span>(pseudo_nitzschia_seriata_group)</span>
-<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
-<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">location_code =</span> <span class="fu">str_to_lower</span>(location_code)</span>
-<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-19"><a href="#cb22-19" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(hab_clean)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 9
-  location_code sample_id time                 temp avg_chloro nitrate  p_da
-  &lt;chr&gt;         &lt;chr&gt;     &lt;dttm&gt;              &lt;dbl&gt;      &lt;dbl&gt;   &lt;dbl&gt; &lt;dbl&gt;
-1 &lt;NA&gt;          &lt;NA&gt;      NA                   NA        NA      NA       NA
-2 np            NP010515  2015-01-05 20:00:00  16.2       1.1     0        0
-3 np            NP011215  2015-01-12 16:40:00  15.8       1.5     0        0
-4 np            NP012015  2015-01-20 17:30:00  16.4       1.6     0        0
-5 np            NP012615  2015-01-26 16:30:00  16.2       1.14    0        0
-6 np            NP020215  2015-02-02 17:00:00  16.2       1.77    0.43     0
-# ℹ 2 more variables: pseudo_nitzschia_delicatissima_group &lt;dbl&gt;,
-#   pseudo_nitzschia_seriata_group &lt;dbl&gt;</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(hab_clean)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] "location_code"                       
-[2] "sample_id"                           
-[3] "time"                                
-[4] "temp"                                
-[5] "avg_chloro"                          
-[6] "nitrate"                             
-[7] "p_da"                                
-[8] "pseudo_nitzschia_delicatissima_group"
-[9] "pseudo_nitzschia_seriata_group"      </code></pre>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load stranding data</span></span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>strandings_data <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/Summarized CSL Strandings_Pier DA.csv"</span>)</span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(strandings_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 37
-   year strand_week dummy_date common_name         strand_n seizure_n abortion_n
-  &lt;dbl&gt;       &lt;dbl&gt; &lt;chr&gt;      &lt;chr&gt;                  &lt;dbl&gt;     &lt;dbl&gt;      &lt;dbl&gt;
-1  2015           1 1/1/15     Sea lion, Californ…        2         0          0
-2  2015           2 1/7/15     Sea lion, Californ…        0         0          0
-3  2015           3 1/14/15    Sea lion, Californ…        1         1          0
-4  2015           4 1/21/15    Sea lion, Californ…        1         0          0
-5  2015           5 1/28/15    Sea lion, Californ…        2         0          0
-6  2015           6 2/4/15     Sea lion, Californ…        2         0          0
-# ℹ 30 more variables: DAbehave &lt;dbl&gt;, females &lt;dbl&gt;, location...10 &lt;chr&gt;,
-#   SW_lat &lt;dbl&gt;, SW_long &lt;dbl&gt;, SW_date &lt;chr&gt;, SW_week &lt;dbl&gt;, SW_year &lt;dbl&gt;,
-#   SW_pDA_ng_mL &lt;dbl&gt;, location...17 &lt;chr&gt;, SMP_lat &lt;dbl&gt;, SMP_long &lt;dbl&gt;,
-#   SMP_date &lt;chr&gt;, SMP_week &lt;dbl&gt;, SMP_year &lt;dbl&gt;, SMP_pDA_ng_mL &lt;dbl&gt;,
-#   location...24 &lt;chr&gt;, NP_lat &lt;dbl&gt;, NP_long &lt;dbl&gt;, NP_date &lt;chr&gt;,
-#   NP_week &lt;dbl&gt;, NP_year &lt;dbl&gt;, NP_pDA_ng_mL &lt;dbl&gt;, location...31 &lt;chr&gt;,
-#   SIO_lat &lt;dbl&gt;, SIO_long &lt;dbl&gt;, SIO_date &lt;chr&gt;, SIO_week &lt;dbl&gt;, …</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(strandings_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code> [1] "year"          "strand_week"   "dummy_date"    "common_name"  
- [5] "strand_n"      "seizure_n"     "abortion_n"    "DAbehave"     
- [9] "females"       "location...10" "SW_lat"        "SW_long"      
-[13] "SW_date"       "SW_week"       "SW_year"       "SW_pDA_ng_mL" 
-[17] "location...17" "SMP_lat"       "SMP_long"      "SMP_date"     
-[21] "SMP_week"      "SMP_year"      "SMP_pDA_ng_mL" "location...24"
-[25] "NP_lat"        "NP_long"       "NP_date"       "NP_week"      
-[29] "NP_year"       "NP_pDA_ng_mL"  "location...31" "SIO_lat"      
-[33] "SIO_long"      "SIO_date"      "SIO_week"      "SIO_year"     
-[37] "SIO_pDA_ng_mL"</code></pre>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Cleaning the strandings data </span></span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>strandings_clean <span class="ot">&lt;-</span> strandings_data <span class="sc">|&gt;</span> </span>
-<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clean_names</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(</span>
-<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">stearns_wharf_pier =</span> location_10,</span>
-<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">santa_monica_pier =</span> location_17,</span>
-<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">newport_pier =</span> location_24,</span>
-<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">scripps_pier =</span> location_31,</span>
-<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">stearns_wharf_da =</span> sw_p_da_ng_m_l,</span>
-<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">santa_monica_da =</span> smp_p_da_ng_m_l,</span>
-<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">newport_da =</span> np_p_da_ng_m_l,</span>
-<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">scripps_da =</span> sio_p_da_ng_m_l</span>
-<span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb30-15"><a href="#cb30-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">dummy_date =</span> <span class="fu">mdy</span>(dummy_date),</span>
-<span id="cb30-16"><a href="#cb30-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">sw_date =</span> <span class="fu">mdy</span>(sw_date),</span>
-<span id="cb30-17"><a href="#cb30-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">smp_date =</span> <span class="fu">mdy</span>(smp_date),</span>
-<span id="cb30-18"><a href="#cb30-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">np_date =</span> <span class="fu">mdy</span>(np_date),</span>
-<span id="cb30-19"><a href="#cb30-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">sio_date =</span> <span class="fu">mdy</span>(sio_date),</span>
-<span id="cb30-20"><a href="#cb30-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">common_name =</span> <span class="fu">str_to_lower</span>(common_name),</span>
-<span id="cb30-21"><a href="#cb30-21" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb30-22"><a href="#cb30-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-23"><a href="#cb30-23" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(strandings_clean)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 37
-   year strand_week dummy_date common_name         strand_n seizure_n abortion_n
-  &lt;dbl&gt;       &lt;dbl&gt; &lt;date&gt;     &lt;chr&gt;                  &lt;dbl&gt;     &lt;dbl&gt;      &lt;dbl&gt;
-1  2015           1 2015-01-01 sea lion, californ…        2         0          0
-2  2015           2 2015-01-07 sea lion, californ…        0         0          0
-3  2015           3 2015-01-14 sea lion, californ…        1         1          0
-4  2015           4 2015-01-21 sea lion, californ…        1         0          0
-5  2015           5 2015-01-28 sea lion, californ…        2         0          0
-6  2015           6 2015-02-04 sea lion, californ…        2         0          0
-# ℹ 30 more variables: d_abehave &lt;dbl&gt;, females &lt;dbl&gt;,
-#   stearns_wharf_pier &lt;chr&gt;, sw_lat &lt;dbl&gt;, sw_long &lt;dbl&gt;, sw_date &lt;date&gt;,
-#   sw_week &lt;dbl&gt;, sw_year &lt;dbl&gt;, stearns_wharf_da &lt;dbl&gt;,
-#   santa_monica_pier &lt;chr&gt;, smp_lat &lt;dbl&gt;, smp_long &lt;dbl&gt;, smp_date &lt;date&gt;,
-#   smp_week &lt;dbl&gt;, smp_year &lt;dbl&gt;, santa_monica_da &lt;dbl&gt;, newport_pier &lt;chr&gt;,
-#   np_lat &lt;dbl&gt;, np_long &lt;dbl&gt;, np_date &lt;date&gt;, np_week &lt;dbl&gt;, np_year &lt;dbl&gt;,
-#   newport_da &lt;dbl&gt;, scripps_pier &lt;chr&gt;, sio_lat &lt;dbl&gt;, sio_long &lt;dbl&gt;, …</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(strandings_clean)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code> [1] "year"               "strand_week"        "dummy_date"        
- [4] "common_name"        "strand_n"           "seizure_n"         
- [7] "abortion_n"         "d_abehave"          "females"           
-[10] "stearns_wharf_pier" "sw_lat"             "sw_long"           
-[13] "sw_date"            "sw_week"            "sw_year"           
-[16] "stearns_wharf_da"   "santa_monica_pier"  "smp_lat"           
-[19] "smp_long"           "smp_date"           "smp_week"          
-[22] "smp_year"           "santa_monica_da"    "newport_pier"      
-[25] "np_lat"             "np_long"            "np_date"           
-[28] "np_week"            "np_year"            "newport_da"        
-[31] "scripps_pier"       "sio_lat"            "sio_long"          
-[34] "sio_date"           "sio_week"           "sio_year"          
-[37] "scripps_da"        </code></pre>
-</div>
-</div>
-<section id="exploratory-data-analysis" class="level2" data-number="3.1">
-<h2 data-number="3.1" class="anchored" data-anchor-id="exploratory-data-analysis"><span class="header-section-number">3.1</span> Exploratory Data Analysis</h2>
 </section>
-</section>
-<section id="plotting-strandings" class="level1" data-number="4">
-<h1 data-number="4"><span class="header-section-number">4</span> Plotting Strandings</h1>
+<section id="summary-counts" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Summary counts</h1>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(strandings_clean, <span class="fu">aes</span>(<span class="at">x =</span> dummy_date, <span class="at">y =</span> strand_n)) <span class="sc">+</span></span>
-<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Weekly California Sea Lion Strandings (2015–2019)"</span>,</span>
-<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Date"</span>,</span>
-<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"# of Strandings"</span></span>
-<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>strandings_clean <span class="sc">|&gt;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summarise</span>(</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="at">zero_weeks =</span> <span class="fu">sum</span>(strand_n <span class="sc">==</span> <span class="dv">0</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="co"># Number of weeks with zero strandings</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="at">positive_weeks =</span> <span class="fu">sum</span>(strand_n <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="co"># Number of weeks with strandings</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="at">missing_weeks =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(strand_n)) <span class="co"># Number of weeks where there are no observations</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 3
+  zero_weeks positive_weeks missing_weeks
+       &lt;int&gt;          &lt;int&gt;         &lt;int&gt;
+1        181             81             0</code></pre>
+</div>
+</div>
+<ul>
+<li>zero_weeks = 181</li>
+<li>positive_weeks = 81</li>
+<li>missing_weeks = 0</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Count missing measurements </span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>strandings_clean <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">stearns_missing =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(stearns_wharf_da)),</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">santa_monica_missing =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(santa_monica_da)),</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">newport_missing =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(newport_da)),</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">scripps_missing =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(scripps_da))</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 4
+  stearns_missing santa_monica_missing newport_missing scripps_missing
+            &lt;int&gt;                &lt;int&gt;           &lt;int&gt;           &lt;int&gt;
+1               4                    4               6               2</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Finding the mean, medium, and maximum domoic acid concentrations</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>strandings_clean <span class="sc">|&gt;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">stearns_mean =</span> <span class="fu">mean</span>(stearns_wharf_da, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">stearns_median =</span> <span class="fu">median</span>(stearns_wharf_da, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">stearns_max =</span> <span class="fu">max</span>(stearns_wharf_da, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">santa_monica_mean =</span> <span class="fu">mean</span>(santa_monica_da, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">santa_monica_median =</span> <span class="fu">median</span>(santa_monica_da, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">santa_monica_max =</span> <span class="fu">max</span>(santa_monica_da, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">newport_mean =</span> <span class="fu">mean</span>(newport_da, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">newport_median =</span> <span class="fu">median</span>(newport_da, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">newport_max =</span> <span class="fu">max</span>(newport_da, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">scripps_mean =</span> <span class="fu">mean</span>(scripps_da, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">scripps_median =</span> <span class="fu">median</span>(scripps_da, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">scripps_max =</span> <span class="fu">max</span>(scripps_da, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 12
+  stearns_mean stearns_median stearns_max santa_monica_mean santa_monica_median
+         &lt;dbl&gt;          &lt;dbl&gt;       &lt;dbl&gt;             &lt;dbl&gt;               &lt;dbl&gt;
+1       0.0781              0        7.56             0.132                   0
+# ℹ 7 more variables: santa_monica_max &lt;dbl&gt;, newport_mean &lt;dbl&gt;,
+#   newport_median &lt;dbl&gt;, newport_max &lt;dbl&gt;, scripps_mean &lt;dbl&gt;,
+#   scripps_median &lt;dbl&gt;, scripps_max &lt;dbl&gt;</code></pre>
+</div>
+</div>
+<section id="initial-visualizations" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="initial-visualizations"><span class="header-section-number">3.1</span> Initial Visualizations</h2>
+<p><strong>Plotting Strandings</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(strandings_clean, <span class="fu">aes</span>(<span class="at">x =</span> dummy_date, <span class="at">y =</span> strand_n)) <span class="sc">+</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Weekly California Sea Lion Strandings (2015–2019)"</span>,</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="at">x =</span> <span class="st">"Date"</span>,</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="at">y =</span> <span class="st">"Number of Strandings"</span>) <span class="sc">+</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -491,155 +373,159 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-</section>
-<section id="summary-counts" class="level1" data-number="5">
-<h1 data-number="5"><span class="header-section-number">5</span> Summary counts</h1>
+<p><strong>Plot for Newport Pier</strong></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># weeks with zero strandings</span></span>
-<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(strandings_clean<span class="sc">$</span>strand_n <span class="sc">==</span> <span class="dv">0</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 181</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># weeks with positive strandings</span></span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(strandings_clean<span class="sc">$</span>strand_n <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 81</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># missing counts</span></span>
-<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">is.na</span>(strandings_clean<span class="sc">$</span>strand_n))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 0</code></pre>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>strandings_clean <span class="sc">|&gt;</span> </span>
-<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">across</span>(</span>
-<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>      <span class="fu">c</span>(stearns_wharf_da,</span>
-<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>        santa_monica_da,</span>
-<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>        newport_da,</span>
-<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>        scripps_da),</span>
-<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>      <span class="sc">~</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(.x))</span>
-<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 1 × 4
-  stearns_wharf_da santa_monica_da newport_da scripps_da
-             &lt;int&gt;           &lt;int&gt;      &lt;int&gt;      &lt;int&gt;
-1                4               4          6          2</code></pre>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>strandings_clean <span class="sc">|&gt;</span> </span>
-<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">across</span>(</span>
-<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>      <span class="fu">c</span>(stearns_wharf_da,</span>
-<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>        santa_monica_da,</span>
-<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>        newport_da,</span>
-<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>        scripps_da),</span>
-<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a>      <span class="fu">list</span>(</span>
-<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">mean =</span> <span class="sc">~</span> <span class="fu">mean</span>(.x, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb43-10"><a href="#cb43-10" aria-hidden="true" tabindex="-1"></a>        <span class="at">median =</span> <span class="sc">~</span> <span class="fu">median</span>(.x, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb43-11"><a href="#cb43-11" aria-hidden="true" tabindex="-1"></a>        <span class="at">max =</span> <span class="sc">~</span> <span class="fu">max</span>(.x, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb43-12"><a href="#cb43-12" aria-hidden="true" tabindex="-1"></a>      )</span>
-<span id="cb43-13"><a href="#cb43-13" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb43-14"><a href="#cb43-14" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 1 × 12
-  stearns_wharf_da_mean stearns_wharf_da_median stearns_wharf_da_max
-                  &lt;dbl&gt;                   &lt;dbl&gt;                &lt;dbl&gt;
-1                0.0781                       0                 7.56
-# ℹ 9 more variables: santa_monica_da_mean &lt;dbl&gt;, santa_monica_da_median &lt;dbl&gt;,
-#   santa_monica_da_max &lt;dbl&gt;, newport_da_mean &lt;dbl&gt;, newport_da_median &lt;dbl&gt;,
-#   newport_da_max &lt;dbl&gt;, scripps_da_mean &lt;dbl&gt;, scripps_da_median &lt;dbl&gt;,
-#   scripps_da_max &lt;dbl&gt;</code></pre>
-</div>
-</div>
-</section>
-<section id="plot-for-stearns-wharf" class="level1" data-number="6">
-<h1 data-number="6"><span class="header-section-number">6</span> Plot for Stearns Wharf</h1>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># plotting only stearns wharf </span></span>
-<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(</span>
-<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>  strandings_clean,</span>
-<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(<span class="at">x =</span> dummy_date, <span class="at">y =</span> stearns_wharf_da)</span>
-<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
-<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>( <span class="at">title =</span> <span class="st">"Particulate Domoic Acid Concentrations at Stearns Wharf"</span>,</span>
-<span id="cb45-8"><a href="#cb45-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Date"</span>,</span>
-<span id="cb45-9"><a href="#cb45-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Domoic Acid (ng/mL)"</span></span>
-<span id="cb45-10"><a href="#cb45-10" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb45-11"><a href="#cb45-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plotting only Newport Pier </span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(strandings_clean, <span class="fu">aes</span>(<span class="at">x =</span> dummy_date,<span class="at">y =</span> newport_da))<span class="sc">+</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="fu">labs</span>( <span class="at">title =</span> <span class="st">"Particulate Domoic Acid Concentrations at Newport Pier"</span>,</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="at">x =</span> <span class="st">"Date"</span>,</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="at">y =</span> <span class="st">"Domoic Acid (ng/mL)"</span>) <span class="sc">+</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="blog-post_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="blog-post_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="plotting-all-piers" class="level1" data-number="7">
-<h1 data-number="7"><span class="header-section-number">7</span> Plotting all piers</h1>
+<section id="statistical-model" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="statistical-model"><span class="header-section-number">3.2</span> Statistical Model</h2>
+<p><strong>Model Selection</strong></p>
+<p>For my statistical analysis, I am fitting a Poisson model mainly because my response variable is count data, looking at the total number of sea lion strandings per month. Months with zero strandings will stay in the analysis because it is important to know when there is no stranding activity. These months can show what conditions look like when strandings don’t happen, and they help us see which seasons have higher strandings. I am using monthly totals instead of weekly counts because many weeks have zero strandings. Monthly totals make the analysis more straightforward and still show the relationship between domoic acid and sea lion strandings. The model includes mean particulate domoic acid at Newport Pier as the main predictor. Season is an additional predictor, which is important to include because season can influence domoic acid concentrations through upwelling and warm water events, which can affect the frequency of strandings.</p>
+<p><strong>Model Equation</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">log</span>(expected strandings) <span class="ot">=</span> intercept <span class="sc">+</span> b1<span class="sc">*</span>DA <span class="sc">+</span> b2<span class="sc">*</span>spring <span class="sc">+</span> b3<span class="sc">*</span>summer <span class="sc">+</span> b4<span class="sc">*</span>winter</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Predictor Variable</strong> The predictor variable is going to be the mean particulate domoic acid concentration (ng/mL) at Newport Pier each month. A second predictor variable will be season, to s ee if thre are seasonal patterns in domoic acid increases and stranding increases.</p>
+<p><strong>Response Variable</strong> The response variable is the total number of California Sea lion strandings per month.</p>
+<p><strong>Hypotheses</strong> H0: 𝛽1 = 0, Domoic acid concentration does not have an association with the amount of sea lion strandings.</p>
+<p>HA: 𝛽1 != 0, Domoic acid concentration does have an association with the amount of sea lion strandings. ​</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Reshape domoic acid data into long format</span></span>
-<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>strandings_long <span class="ot">&lt;-</span> strandings_clean <span class="sc">|&gt;</span> </span>
-<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(</span>
-<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a>    dummy_date,</span>
-<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a>    stearns_wharf_da,</span>
-<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a>    santa_monica_da,</span>
-<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a>    newport_da,</span>
-<span id="cb46-8"><a href="#cb46-8" aria-hidden="true" tabindex="-1"></a>    scripps_da</span>
-<span id="cb46-9"><a href="#cb46-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
-<span id="cb46-10"><a href="#cb46-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
-<span id="cb46-11"><a href="#cb46-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">cols =</span> <span class="sc">-</span>dummy_date,</span>
-<span id="cb46-12"><a href="#cb46-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="st">"station"</span>,</span>
-<span id="cb46-13"><a href="#cb46-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">"p_da"</span></span>
-<span id="cb46-14"><a href="#cb46-14" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
-<span id="cb46-15"><a href="#cb46-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb46-16"><a href="#cb46-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">station =</span> <span class="fu">recode</span>(</span>
-<span id="cb46-17"><a href="#cb46-17" aria-hidden="true" tabindex="-1"></a>      station,</span>
-<span id="cb46-18"><a href="#cb46-18" aria-hidden="true" tabindex="-1"></a>      <span class="at">stearns_wharf_da =</span> <span class="st">"Stearns Wharf"</span>,</span>
-<span id="cb46-19"><a href="#cb46-19" aria-hidden="true" tabindex="-1"></a>      <span class="at">santa_monica_da =</span> <span class="st">"Santa Monica Pier"</span>,</span>
-<span id="cb46-20"><a href="#cb46-20" aria-hidden="true" tabindex="-1"></a>      <span class="at">newport_da =</span> <span class="st">"Newport Pier"</span>,</span>
-<span id="cb46-21"><a href="#cb46-21" aria-hidden="true" tabindex="-1"></a>      <span class="at">scripps_da =</span> <span class="st">"Scripps Pier"</span></span>
-<span id="cb46-22"><a href="#cb46-22" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb46-23"><a href="#cb46-23" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb46-24"><a href="#cb46-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb46-25"><a href="#cb46-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot domoic acid concentrations </span></span>
-<span id="cb46-26"><a href="#cb46-26" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(strandings_long, <span class="fu">aes</span>(<span class="at">x =</span> dummy_date, <span class="at">y =</span> p_da)) <span class="sc">+</span></span>
-<span id="cb46-27"><a href="#cb46-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
-<span id="cb46-28"><a href="#cb46-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>station, <span class="at">ncol =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb46-29"><a href="#cb46-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Particulate Domoic Acid Concentrations Across Monitoring Stations"</span>,</span>
-<span id="cb46-30"><a href="#cb46-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Date"</span>,</span>
-<span id="cb46-31"><a href="#cb46-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Domoic Acid (ng/mL)"</span></span>
-<span id="cb46-32"><a href="#cb46-32" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb46-33"><a href="#cb46-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>pois_model_data <span class="ot">&lt;-</span> strandings_clean <span class="sc">|&gt;</span> <span class="co"># Using specific data for the poisson model</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">arrange</span>(dummy_date)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Using months instead of weeks </span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>monthly_strandings <span class="ot">&lt;-</span> pois_model_data <span class="sc">|&gt;</span> </span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">np_month =</span> <span class="fu">floor_date</span>(np_date, <span class="at">unit =</span> <span class="st">"months"</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">strand_n =</span> <span class="fu">sum</span>(strand_n), <span class="co"># total monthly strandings </span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">newport_da =</span> <span class="fu">mean</span>(newport_da), <span class="co"># mean domoic acid concentration </span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">n_weeks =</span> <span class="fu">n</span>(), <span class="co"># number of weeks in the month </span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">.by =</span> np_month) <span class="sc">|&gt;</span> </span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">season =</span> <span class="fu">case_when</span>(</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">between</span>(<span class="fu">month</span>(np_month), <span class="dv">3</span>, <span class="dv">5</span>) <span class="sc">~</span> <span class="st">"spring"</span>, <span class="co"># assigning each season with a month number </span></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">between</span>(<span class="fu">month</span>(np_month), <span class="dv">6</span>, <span class="dv">8</span>) <span class="sc">~</span> <span class="st">"summer"</span>,</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">between</span>(<span class="fu">month</span>(np_month), <span class="dv">9</span>, <span class="dv">11</span>) <span class="sc">~</span> <span class="st">"fall"</span>,</span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>    <span class="cn">TRUE</span> <span class="sc">~</span> <span class="st">"winter"</span></span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>  ))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(monthly_strandings, <span class="fu">aes</span>(np_month, strand_n)) <span class="sc">+</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="blog-post_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="blog-post_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(monthly_strandings, <span class="fu">aes</span>(np_month, newport_da)) <span class="sc">+</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="blog-post_files/figure-html/unnamed-chunk-13-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>monthly_strandings <span class="sc">|&gt;</span> </span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(season, strand_n, newport_da) <span class="sc">|&gt;</span> </span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(newport_da, strand_n)) <span class="sc">+</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">size =</span> n), <span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span> </span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>season)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="blog-post_files/figure-html/unnamed-chunk-13-3.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<section id="conceptual-framework" class="level2" data-number="7.1">
-<h2 data-number="7.1" class="anchored" data-anchor-id="conceptual-framework"><span class="header-section-number">7.1</span> Conceptual Framework</h2>
-</section>
-<section id="statistical-model" class="level2" data-number="7.2">
-<h2 data-number="7.2" class="anchored" data-anchor-id="statistical-model"><span class="header-section-number">7.2</span> Statistical Model</h2>
-<ul>
-<li>For my statistical analysis, I plan on running a Poisson regression model. Using this type of model makes sense for this project as I am looking at the weekly sea lion strandings, which is in the form of count data while keeping the weeks when there are zero recorded strandings, which is important to keep in the analysis.</li>
-</ul>
-</section>
-<section id="results" class="level2" data-number="7.3">
-<h2 data-number="7.3" class="anchored" data-anchor-id="results"><span class="header-section-number">7.3</span> Results</h2>
-</section>
-<section id="discussion" class="level2" data-number="7.4">
-<h2 data-number="7.4" class="anchored" data-anchor-id="discussion"><span class="header-section-number">7.4</span> Discussion</h2>
-</section>
-<section id="questions" class="level2" data-number="7.5">
-<h2 data-number="7.5" class="anchored" data-anchor-id="questions"><span class="header-section-number">7.5</span> Questions</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>pois_model <span class="ot">&lt;-</span> <span class="fu">glm</span>( <span class="co">#Fitting the poisson model</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>strand_n <span class="sc">~</span> newport_da <span class="sc">+</span> season, <span class="co">#Modeling the sea lion strandings using domoic acid and season</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="at">family =</span> <span class="fu">poisson</span>(<span class="at">link =</span> <span class="st">"log"</span>), <span class="co"># Poisson distribution</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="at">data =</span> monthly_strandings)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(pois_model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+glm(formula = strand_n ~ newport_da + season, family = poisson(link = "log"), 
+    data = monthly_strandings)
+
+Coefficients:
+             Estimate Std. Error z value Pr(&gt;|z|)    
+(Intercept)    0.1252     0.2425   0.516   0.6058    
+newport_da    20.1925     1.9693  10.254   &lt;2e-16 ***
+seasonspring   0.4991     0.3134   1.592   0.1113    
+seasonsummer   0.1624     0.3231   0.503   0.6152    
+seasonwinter   0.5860     0.3018   1.942   0.0522 .  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+(Dispersion parameter for poisson family taken to be 1)
+
+    Null deviance: 287.53  on 59  degrees of freedom
+Residual deviance: 126.32  on 55  degrees of freedom
+  (1 observation deleted due to missingness)
+AIC: 250.33
+
+Number of Fisher Scoring iterations: 5</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">coef</span>(pois_model))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> (Intercept)   newport_da seasonspring seasonsummer seasonwinter 
+1.133333e+00 5.881563e+08 1.647178e+00 1.176342e+00 1.796727e+00 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a scatterplot</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(monthly_strandings, <span class="fu">aes</span>(<span class="at">x =</span> newport_da, <span class="at">y =</span> strand_n)) <span class="sc">+</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="fu">geom_point</span>() <span class="sc">+</span> </span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="fu">geom_smooth</span>(</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="at">method =</span> <span class="st">"glm"</span>,</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="at">method.args =</span> <span class="fu">list</span>(<span class="at">family =</span> <span class="st">"poisson"</span>)</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a><span class="fu">labs</span>(</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a><span class="at">title =</span> <span class="st">"Domoic Acid and Sea Lion Strandings"</span>,</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a><span class="at">x =</span> <span class="st">"Domoic Acid in ng/mL at Newport Pier"</span>,</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a><span class="at">y =</span> <span class="st">"Weekly Sea Lion Stranding Count"</span>) <span class="sc">+</span> <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="blog-post_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
 </section>
 </section>
 
