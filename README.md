@@ -7,20 +7,20 @@ Image Source: The Marine Mammal Center.
 
 ## Project Overview
 
-- For my project, I am interested in the relationship between particulate domoic acid concentrations in Southern California and the reported sea lion stradings between 2015 to 2019.
+Domoic acid is a toxin produced by harmful algae. These algae can form harmful algal blooms, which can also be associated with red tides. Domoic acid makes its way through the marine food web, as species feed off the algae, contaminating organisms that are then consumed by larger marine animals. As the toxins accumulate in prey, predators consume them, resulting in illness. Domoic acid exposure can impact the nervous system, causing seizures and abnormal behavior for sea lions, causing them to strand on beaches. Most of the time, rescue and reahbilitation is neccessary to monitor the neurological symptons the sea lion is experiencing and help them in their recovery. 
 
-- Domoic acid is a toxin produced by harmful algae. These algae can form harmful algal blooms, which can also be associated with red tides. Domoic acid makes its way through the marine food web, as species feed off the algae, contaminating organisms that are then consumed by larger marine animals. As the toxins accumulate in prey, predators consume them, resulting in illness. Domoic acid exposure can impact the nervous system, causing seizures and abnormal behavior for sea lions, causing them to strand on beaches. Most of the time, rescue and reahbilitation is neccessary to monitor the neurological symptons the sea lion is experiencing and help them in their recovery. 
+This project asks whether monthly changes in particulate domoic acid at Newport Pier are associated with changes in California sea lion strandings between 2015 and 2019. The analysis fits a Poisson model of monthly stranding counts on mean Newport Pier domoic acid and season.
  
 
 ## Repository Contents
 
-This repository contains: 
 
-- `data/`
-- `docs/`
-- `R/`
-- `reports/`
-- `README.md`
+- `_quarto.yml`: Quarto project settings
+- `data/`: data files 
+- `R/`: R scripts
+- `reports/`: Quarto source for the analysis (`blog-post.qmd`)
+- `docs/`: rendered HTML and PDF output
+- `images/`: images used in the report and README
 
 ## Data Sources
 
