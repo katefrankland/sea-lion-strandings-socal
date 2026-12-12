@@ -12,7 +12,8 @@ execute:
   message: false
 ---
 
-![Sea Lion Image, Source: Marine Mammal Center](images/sea-lions-222.jpg)
+
+![Sea Lion Image, Source: Marine Mammal Center](../images/sea-lions-222.jpg)
 
 
 ### Introduction
@@ -231,11 +232,16 @@ theme_minimal()
 
 For my statistical analysis, I am fitting a Poisson model mainly because my response variable is count data, looking at the total number of sea lion strandings per month. Months with zero strandings will stay in the analysis because it is important to know when there is no stranding activity. These months can show what conditions look like when strandings don't happen, and they help us see which seasons have higher strandings. I am using monthly totals instead of weekly counts because many weeks have zero strandings. Monthly totals make the analysis more straightforward and still show the relationship between domoic acid and sea lion strandings. 
 
-The model includes mean particulate domoic acid at Newport Pier as the main predictor. Season is an additional predictor, which is important to include because season can influence domoic acid concentrations through upwelling and warm water events, which can affect the frequency of strandings. 
+The model includes mean particulate domoic acid at Newport Pier as the main predictor. Season is an additional predictor, which is important to include because season can influence domoic acid concentrations through upwelling and warm water events, which can affect the frequency of strandings.
+
+This model makes three main assumptions. First, the estimates should not be heavily influenced by extreme observations. Second, the variance equals the mean, meaning that months with higher average strandings should also show more variation in their counts. Third, the log of the expected count is a linear function of the predictors.Every increase in domoic acid changes the expected number of strandings by the same percentage, so on the original scale, it will curve. 
+
 
 **Model Equation**
 
+$$
 \log(\mu_i) = \beta_0 + \beta_1 \text{DA}_i + \beta_2 \text{spring}_i + \beta_3 \text{summer}_i + \beta_4 \text{winter}_i
+$$
 
 In my model, the response is the log of expected strandings, which is the average number of strandings the model predicts for a month, on the log scale. Beta 0 is the baseline, which is the log of expected strandings in a fall month when domoic acid is zero. Beta 1 is the effect of domoic acid. For each 1 ng/mL increase in monthly mean DA, the log of expected strandings changes by Beta 1. Beta 2, Beta 3, and Beta 4 are the seasonal differences for spring, summer, and winter compared with the fall baseline. These seasons can be turned on and off. If the month we ant to explore is in a given season, that season will turn on to 1, and will turn to 0 if not. 
 
@@ -279,7 +285,7 @@ monthly_strandings <- pois_model_data |>
   ))
 ```
 
-**Domoic Acid and Sea Lion Strandings by Season" 
+**Domoic Acid and Sea Lion Strandings by Season**
 
 In this plot, domoic acid concentration (ng/mL) is on the x-axis and monthly stranding count is on the y-axis, with a separate panel for each season. Point size shows how many months share the same combination of values, so the larger points are repeated observations. Spring has the widest spread, with both the highest stranding counts and the highest domoic acid concentrations. The two most noticeable points in the spring panel are at about 0.11 ng/mL with about 17 strandings and at about 0.14 ng/mL with about 33 strandings. In fall, summer, and winter, most months cluster at or near 0 ng/mL with low counts. A few of those months have higher counts of about 6 to 8 strandings even though domoic acid was low, which suggests other factors also affect strandings.
 
