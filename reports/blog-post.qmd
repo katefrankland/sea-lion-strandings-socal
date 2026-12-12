@@ -12,6 +12,7 @@ execute:
   message: false
 ---
 
+
 ![California sea lion](https://www.marinemammalcenter.org/storage/app/uploads/public/ab9/9ae/ca9/thumb__635_500_0_0_crop.jpg)
 Image Source: The Marine Mammal Center.
 
@@ -220,9 +221,11 @@ The model includes mean particulate domoic acid at Newport Pier as the main pred
 In my model, the response is the log of expected strandings, which is the average number of strandings the model predicts for a month, on the log scale. Beta 0 is the baseline, which is the log of expected strandings in a fall month when domoic acid is zero. Beta 1 is the effect of domoic acid. For each 1 ng/mL increase in monthly mean DA, the log of expected strandings changes by Beta 1. Beta 2, Beta 3, and Beta 4 are the seasonal differences for spring, summer, and winter compared with the fall baseline. These seasons can be turned on and off. If the month we ant to explore is in a given season, that season will turn on to 1, and will turn to 0 if not. 
 
 **Predictor Variable** 
+
 The predictor variable is going to be the mean particulate domoic acid concentration (ng/mL) at Newport Pier each month. A second predictor variable will be season, to see if there are seasonal patterns in domoic acid increases and stranding increases.
 
 **Response Variable** 
+
 The response variable is the total number of California Sea lion strandings per month. 
 
 **Hypotheses** 
